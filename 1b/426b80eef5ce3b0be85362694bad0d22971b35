@@ -1,0 +1,19 @@
+AGENTS.md
+  s_1f2e260ab34543::t_3e310ba3fad8bd 1-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1b426b80eef5ce3b0be85362694bad0d22971b35",
+  "prompts": {},
+  "sessions": {
+    "s_1f2e260ab34543": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dd8469acbffeJLSN1xF6VLHFt4",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
