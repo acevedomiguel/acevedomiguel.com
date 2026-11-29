@@ -1,0 +1,19 @@
+docs/blog-redesign/README.md
+  s_673e8e734bd1fd::t_c43dc58c4d64c5 1-393
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c1ae445cac9c8525f0fdce660f9a6c8a3affcf65",
+  "prompts": {},
+  "sessions": {
+    "s_673e8e734bd1fd": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dd8a845f7ffeFUAW0YECgCpenu",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
