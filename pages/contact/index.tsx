@@ -13,7 +13,6 @@ import { CgWebsite } from "react-icons/cg";
 import posthog from "posthog-js";
 import Container from "../../components/container";
 import Layout from "../../components/layout";
-import AreaExpertise from "../../components/area_expertise";
 import { portfolioLogger } from "../../lib/posthog-logs";
 
 const posthogConfigured = Boolean(
@@ -60,8 +59,9 @@ export default function Index() {
                 Contact Me
               </h1>
               <p className="text-gray-600">
-                Get in touch for DevOps consulting, backend development, or IoT
-                projects. I&apos;m based in Hong Kong with global experience.
+                I&apos;m open to work. DevOps, backend development and IoT projects
+                are the best fit. Based in Hong Kong, working with teams
+                worldwide.
               </p>
             </header>
 
@@ -209,12 +209,6 @@ export default function Index() {
               </div>
             </section>
 
-            <section
-              className="mt-12 pt-8 border-t border-gray-200"
-              aria-labelledby="expertise"
-            >
-              <AreaExpertise />
-            </section>
           </article>
         </main>
       </Container>
