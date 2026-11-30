@@ -1,5 +1,5 @@
 import { render, screen, within } from "@testing-library/react";
-import Index from "./index";
+import Index from "../../pages/index";
 
 jest.mock("next/router", () => ({
 	useRouter: () => ({ pathname: "/", asPath: "/", query: {}, push: jest.fn() }),
@@ -75,7 +75,9 @@ describe("Homepage", () => {
 	it("carries a one-line description per project", () => {
 		render(<Index />);
 
-		const section = within(screen.getByRole("region", { name: "Selected work" }));
+		const section = within(
+			screen.getByRole("region", { name: "Selected work" }),
+		);
 
 		expect(
 			section.getByText(
@@ -99,7 +101,9 @@ describe("Homepage", () => {
 		render(<Index />);
 
 		const selectedWork = screen.getByRole("region", { name: "Selected work" });
-		const expertise = screen.getByRole("heading", { name: "Areas of expertise" });
+		const expertise = screen.getByRole("heading", {
+			name: "Areas of expertise",
+		});
 
 		expect(
 			selectedWork.compareDocumentPosition(expertise) &
