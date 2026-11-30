@@ -28,15 +28,15 @@ describe("Resume page", () => {
 		).toBeInTheDocument();
 	});
 
-	it("keeps the quiet download line instead of a button", () => {
+	it("offers one quiet download link, not a pair of links or a button", () => {
 		render(<Index resume={resume} />);
 
-		expect(
-			screen.getByRole("link", { name: "PDF" }),
-		).toHaveAttribute("href", "/resume.pdf");
-		expect(
-			screen.getByRole("link", { name: "View" }),
-		).toHaveAttribute("href", "/resume.pdf");
+		const link = screen.getByRole("link", { name: "Download PDF" });
+
+		expect(link).toHaveAttribute("href", "/resume.pdf");
+		expect(link).toHaveAttribute("download", "Acevedo_Miguel_Resume.pdf");
+		expect(screen.queryByRole("link", { name: "View" })).not.toBeInTheDocument();
+		expect(screen.queryByRole("link", { name: "PDF" })).not.toBeInTheDocument();
 	});
 
 	it("renders every role from the resume data", () => {
