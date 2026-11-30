@@ -1,0 +1,23 @@
+components/footer.tsx
+  s_0f940fd0c699a3::t_582b97abf4fc27 1,3-37,40-68
+components/footer.test.tsx
+  s_0f940fd0c699a3::t_76b197e60bb7a7 1-108
+styles/index.css
+  s_0f940fd0c699a3::t_90e72db4658856 91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c5a12c0a8dda29ce961fc61cd3509358639324b5",
+  "prompts": {},
+  "sessions": {
+    "s_0f940fd0c699a3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dd39c1a39ffem4SVMKvmTwjIB6",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
