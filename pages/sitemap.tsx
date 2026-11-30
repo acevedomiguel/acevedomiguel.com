@@ -21,7 +21,7 @@ export default function Sitemap() {
 			title: "Contact",
 			url: "/contact",
 			description:
-				"Get in touch for DevOps consulting, backend development, or IoT projects",
+				"Open to work: DevOps, backend development and IoT projects",
 		},
 	];
 
