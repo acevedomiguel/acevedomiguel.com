@@ -96,7 +96,7 @@ export default function LinksPage() {
 								Acevedo Miguel
 							</h1>
 							<p className="text-gray-600 max-w-2xl mx-auto">
-								I'm a Cloud Architect and DevOps Engineer with a passion for IoT and serverless infrastructure. I have over 20 years of experience designing high-availability systems across APAC. I love creating innovative solutions using connected devices, AWS, and cloud computing. In my free time, I enjoy woodworking and playing with my kids.
+								I&apos;m a Cloud Architect and DevOps Engineer with a passion for IoT and serverless infrastructure. I have over 20 years of experience designing high-availability systems across APAC. I love creating innovative solutions using connected devices, AWS, and cloud computing. In my free time, I enjoy woodworking and playing with my kids.
 							</p>
 						</div>
 
