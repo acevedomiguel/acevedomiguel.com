@@ -43,19 +43,29 @@ describe("PersonalInfo Component", () => {
 		// Check name is displayed as h1 with proper styling
 		const nameHeading = screen.getByRole("heading", { level: 1 });
 		expect(nameHeading).toHaveTextContent("John Doe");
-		expect(nameHeading).toHaveClass("text-4xl", "font-semibold", "mb-3");
+		expect(nameHeading).toHaveClass(
+			"text-[26px]",
+			"sm:text-[30px]",
+			"font-semibold",
+			"mb-1.5",
+		);
 
 		// Check title is displayed as p (not h2) with proper styling
 		const titleElement = screen.getByText("Senior Software Engineer");
 		expect(titleElement.tagName).toBe("P");
-		expect(titleElement).toHaveClass("text-xl", "font-medium", "mb-6");
+		expect(titleElement).toHaveClass(
+			"text-sm",
+			"sm:text-[15px]",
+			"font-medium",
+			"mb-5",
+		);
 
 		// Check summary is displayed with proper styling
 		expect(
 			screen.getByText(
 				"Experienced software engineer with expertise in full-stack development.",
 			),
-		).toHaveClass("mb-8");
+		).toHaveClass("mb-6");
 	});
 
 	it("displays all contact information with proper spacing", () => {
@@ -132,11 +142,11 @@ describe("PersonalInfo Component", () => {
 		const mainDiv = container.firstChild as HTMLElement;
 		expect(mainDiv).toHaveClass("mb-8");
 
-		// Check summary has mb-8 spacing
+		// Check summary has mb-6 spacing
 		const summary = screen.getByText(
 			"Experienced software engineer with expertise in full-stack development.",
 		);
-		expect(summary).toHaveClass("mb-8");
+		expect(summary).toHaveClass("mb-6");
 
 		// Check address has mb-4 spacing
 		const address = screen.getByRole("group");

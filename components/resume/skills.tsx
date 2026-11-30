@@ -25,15 +25,17 @@ interface SkillsProps {
 const Skills: React.FC<SkillsProps> = ({ skills }) => {
 	return (
 		<ResumeSection title="Areas of Expertise">
-			{skills.map((skill, index) => (
-				<div key={`skill-${skill.name}-${index}`} className="mb-8 last:mb-0">
-					{/* Skill Category - matching homepage typography hierarchy */}
-					<h3 className="text-xl font-medium mb-2">{skill.name}</h3>
+			<div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+				{skills.map((skill, index) => (
+					<div key={`skill-${skill.name}-${index}`}>
+						{/* Skill Category - matching homepage typography hierarchy */}
+						<h3 className="mb-1.5 text-sm font-semibold">{skill.name}</h3>
 
-					{/* Skills List - using text-md for consistency */}
-					<p>{skill.keywords.join(", ")}</p>
-				</div>
-			))}
+						{/* Skills List - keywords stay comma separated so they read as one line */}
+						<p>{skill.keywords.join(", ")}</p>
+					</div>
+				))}
+			</div>
 		</ResumeSection>
 	);
 };

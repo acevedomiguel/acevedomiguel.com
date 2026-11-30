@@ -22,13 +22,13 @@ const PersonalInfo: React.FC<PersonalInfoProps> = ({ basics }) => {
 	return (
 		<div className="mb-8">
 			{/* Name and Title */}
-			<h1 className="text-4xl sm:text-5xl font-semibold leading-tight mb-3">
+			<h1 className="mb-1.5 text-[26px] leading-tight font-semibold sm:text-[30px]">
 				{basics.name}
 			</h1>
-			<p className="text-xl sm:text-2xl font-medium mb-6 text-gray-700">{basics.label}</p>
+			<p className="mb-5 text-sm font-medium text-gray-700 sm:text-[15px]">{basics.label}</p>
 
 			{/* Professional Summary */}
-			<p className="mb-8">{basics.summary}</p>
+			<p className="mb-6">{basics.summary}</p>
 
 			{/* Contact Information */}
 			<h2 className="contact-info-heading mb-4">Contact Information</h2>

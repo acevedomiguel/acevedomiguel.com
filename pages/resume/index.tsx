@@ -27,9 +27,9 @@ export default function Index({ resume }: ResumePageProps) {
 			<Container>
 				<main id="main-content" className="pt-4">
 					<article>
-						<header className="max-w-3xl mx-auto px-6 mb-6 resume-page">
+						<header className="resume-page mx-auto mb-6 max-w-3xl px-4 sm:px-6">
 							{/* Minimalistic Download Section */}
-							<div className="flex flex-col sm:flex-row sm:justify-end mb-4">
+							<div className="mb-3 flex flex-col sm:flex-row sm:justify-end">
 								<div className="flex flex-col sm:flex-row sm:items-center sm:space-x-3 text-sm resume-ui">
 									<span className="text-gray-500 mb-2 sm:mb-0">Download:</span>
 									<div className="flex items-center space-x-3">

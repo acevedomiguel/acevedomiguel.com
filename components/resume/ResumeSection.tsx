@@ -23,7 +23,9 @@ const ResumeSection: React.FC<ResumeSectionProps> = ({
 }) => {
 	return (
 		<section className={`resume-section ${className}`}>
-			{title && <h2 className="text-2xl font-semibold mb-4">{title}</h2>}
+			{title && (
+				<h2 className="mb-4 text-lg font-semibold sm:text-xl">{title}</h2>
+			)}
 			{children}
 		</section>
 	);

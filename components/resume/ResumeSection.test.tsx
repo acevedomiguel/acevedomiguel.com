@@ -36,7 +36,7 @@ describe("ResumeSection", () => {
 		expect(section).toHaveClass("resume-section");
 
 		const heading = screen.getByRole("heading", { level: 2 });
-		expect(heading).toHaveClass("text-2xl", "font-semibold", "mb-4");
+		expect(heading).toHaveClass("text-lg", "sm:text-xl", "font-semibold", "mb-4");
 	});
 
 	it("applies custom className when provided", () => {
