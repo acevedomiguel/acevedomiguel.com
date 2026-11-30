@@ -5,9 +5,10 @@ import PersonalInfo from "./PersonalInfo";
 
 // Mock Next.js Link component
 jest.mock("next/link", () => {
-	return ({ children, href }: { children: React.ReactNode; href: string }) => (
+	const MockLink = ({ children, href }: { children: React.ReactNode; href: string }) => (
 		<a href={href}>{children}</a>
 	);
+	return MockLink;
 });
 
 describe("PersonalInfo Component", () => {
