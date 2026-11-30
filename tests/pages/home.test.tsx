@@ -1,6 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
 import Index from "../../pages/index";
 
+jest.mock("../../components/meta", () => () => null);
+
 jest.mock("next/router", () => ({
 	useRouter: () => ({ pathname: "/", asPath: "/", query: {}, push: jest.fn() }),
 }));

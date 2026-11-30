@@ -3,6 +3,8 @@ import userEvent from "@testing-library/user-event";
 import Index from "../../pages/resume/index";
 import { loadResumeData } from "../../lib/loadResume";
 
+jest.mock("../../components/meta", () => () => null);
+
 jest.mock("next/router", () => ({
 	useRouter: () => ({
 		pathname: "/resume",
