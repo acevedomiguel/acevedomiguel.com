@@ -1,0 +1,32 @@
+pages/links/index.tsx
+  s_673e8e734bd1fd::t_f735b00e622d6f 99
+.github/workflows/ci.yml
+  s_673e8e734bd1fd::t_2ce46d8fe50c0b 37-57
+components/resume/PersonalInfo.test.tsx
+  s_673e8e734bd1fd::t_dfbddfd449e973 8,11
+package.json
+  s_673e8e734bd1fd::t_4eea7760dcf85d 8
+eslint.config.mjs
+  s_673e8e734bd1fd::t_2492af4f0b4773 3-16
+  s_673e8e734bd1fd::t_853ed34b19b6ff 1-2
+components/resume/colorContrast.test.tsx
+  s_673e8e734bd1fd::t_c03f0d9c2f965c 11,14
+pages/index.tsx
+  s_673e8e734bd1fd::t_9a3e93621d27bc 50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a57082267bce664569ac8c28ef53dd4b56116689",
+  "prompts": {},
+  "sessions": {
+    "s_673e8e734bd1fd": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dd8a845f7ffeFUAW0YECgCpenu",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
