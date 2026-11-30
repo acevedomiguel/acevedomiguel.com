@@ -5,7 +5,7 @@
 		"dev": "next",
 		"build": "next build",
 		"start": "next start",
-		"lint": "next lint",
+		"lint": "eslint .",
 		"postbuild": "next-sitemap && node scripts/generate-resume-pdf.js",
 		"generate:pdf": "node scripts/generate-resume-pdf.js",
 		"test": "jest",
