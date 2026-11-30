@@ -1,0 +1,38 @@
+components/resume/WorkExperience.tsx
+  s_0f940fd0c699a3::t_97b9f555d9f53b 1,21-24,26-30,32,34-62,65-82,84-95,97-111,113-114,116-123
+components/resume/PersonalInfo.test.tsx
+  s_0f940fd0c699a3::t_39c09507393f5e 46-51,56-61,68,145,149
+components/resume/Skills.test.tsx
+  s_0f940fd0c699a3::t_5db6010639a9fe 43
+components/resume/skills.tsx
+  s_0f940fd0c699a3::t_c4d549586d302f 28-32,34-38
+components/resume/PersonalInfo.tsx
+  s_0f940fd0c699a3::t_a027906891c9a1 25,28,31
+pages/resume/index.tsx
+  s_0f940fd0c699a3::t_e834e899f281fa 30,32
+components/resume/ResumeSection.test.tsx
+  s_0f940fd0c699a3::t_fe082eb4b17405 39
+tests/pages/resume.test.tsx
+  s_0f940fd0c699a3::t_e9f55739fdba9b 1-57,59-61,68,70-73,78-108,110-125
+  s_0f940fd0c699a3::t_bbd4f22b5bdb02 58,62-67,69,74-77,109
+components/resume/index.tsx
+  s_0f940fd0c699a3::t_8599647e5fe95c 14
+components/resume/ResumeSection.tsx
+  s_0f940fd0c699a3::t_a3bbf0c18d0913 26-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a06a362d8ed99562425b4793ce027edb0b3c20f8",
+  "prompts": {},
+  "sessions": {
+    "s_0f940fd0c699a3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dd39c1a39ffem4SVMKvmTwjIB6",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
