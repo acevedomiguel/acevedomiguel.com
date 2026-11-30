@@ -124,4 +124,16 @@ describe("Resume page", () => {
 			screen.getByRole("heading", { name: "Languages" }),
 		).toBeInTheDocument();
 	});
+
+	it("loads the resume data at build time", async () => {
+		const { getStaticProps } = await import("../../pages/resume/index");
+
+		const result = await getStaticProps(
+			{} as Parameters<typeof getStaticProps>[0],
+		);
+
+		expect(result).toMatchObject({
+			props: { resume: { basics: { name: "Acevedo Miguel Angel" } } },
+		});
+	});
 });
