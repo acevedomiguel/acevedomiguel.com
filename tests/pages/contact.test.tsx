@@ -1,5 +1,16 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import Index from "../../pages/contact/index";
+
+jest.mock("../../components/meta", () => () => null);
+
+/** jsdom exposes clipboard as a getter only, so define it instead of assigning. */
+const setClipboard = (writeText: jest.Mock) => {
+	Object.defineProperty(navigator, "clipboard", {
+		value: { writeText },
+		configurable: true,
+	});
+};
 
 jest.mock("next/router", () => ({
 	useRouter: () => ({
@@ -46,5 +57,50 @@ describe("Contact page", () => {
 
 		expect(screen.queryByText(/consult/i)).not.toBeInTheDocument();
 		expect(screen.getByText(/open to work/i)).toBeInTheDocument();
+	});
+
+	it("copies the email address to the clipboard", async () => {
+		const user = userEvent.setup();
+		const writeText = jest.fn().mockResolvedValue(undefined);
+		setClipboard(writeText);
+
+		render(<Index />);
+
+		await user.click(
+			screen.getByRole("button", { name: "Copy email to clipboard" }),
+		);
+
+		expect(writeText).toHaveBeenCalledWith("me@acevedomiguel.com");
+	});
+
+	it("copies the phone number to the clipboard", async () => {
+		const user = userEvent.setup();
+		const writeText = jest.fn().mockResolvedValue(undefined);
+		setClipboard(writeText);
+
+		render(<Index />);
+
+		await user.click(
+			screen.getByRole("button", { name: "Copy phone to clipboard" }),
+		);
+
+		expect(writeText).toHaveBeenCalledWith("+85264356936");
+	});
+
+	it("keeps working when the clipboard is unavailable", async () => {
+		const user = userEvent.setup();
+		const failure = jest
+			.spyOn(console, "error")
+			.mockImplementation(() => undefined);
+		setClipboard(jest.fn().mockRejectedValue(new Error("denied")));
+
+		render(<Index />);
+
+		await user.click(
+			screen.getByRole("button", { name: "Copy email to clipboard" }),
+		);
+
+		expect(failure).toHaveBeenCalled();
+		failure.mockRestore();
 	});
 });
