@@ -88,15 +88,15 @@ export const seoConfig: SEOConfig = {
 		contact: {
 			title: "Contact Acevedo Miguel - Cloud Architect & DevOps Engineer",
 			description:
-				"Contact Acevedo Miguel for DevOps consulting, backend development and IoT projects. Based in Hong Kong, working globally.",
+				"Acevedo Miguel is open to work on DevOps, backend development and IoT projects. Based in Hong Kong, working globally.",
 			keywords: [
 				"Contact",
-				"DevOps Consultant",
+				"DevOps Engineer",
 				"Backend Developer",
 				"IoT Specialist",
 				"Hong Kong",
 				"Freelance",
-				"Consulting",
+				"Open to Work",
 			],
 			structuredDataTypes: ["Person", "ContactPoint"],
 		},

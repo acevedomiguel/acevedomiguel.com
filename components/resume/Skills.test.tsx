@@ -40,7 +40,7 @@ describe("Skills Component", () => {
 		// Check for skill category styling
 		const skillCategories = container.querySelectorAll("h3");
 		skillCategories.forEach((category) => {
-			expect(category).toHaveClass("text-xl", "font-medium", "mb-2");
+			expect(category).toHaveClass("text-sm", "font-semibold", "mb-1.5");
 		});
 
 		// Check for skill content styling
