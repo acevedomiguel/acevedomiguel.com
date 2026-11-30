@@ -11,7 +11,7 @@ interface ResumeProps {
 
 const Resume = ({ data }: ResumeProps) => {
 	return (
-		<div className="max-w-3xl mx-auto p-6 resume-page resume-content">
+		<div className="resume-page resume-content mx-auto max-w-3xl px-4 pb-12 sm:px-6">
 			<header>
 				<PersonalInfo basics={data.basics} />
 			</header>
