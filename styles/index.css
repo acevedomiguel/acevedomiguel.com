@@ -88,7 +88,7 @@ body {
 .editorial-page h1,
 .editorial-page h2,
 .editorial-page h3,
-.editorial-page .editorial-ui {
+.editorial-ui {
 	font-family: "Avenir Next", Avenir, "Segoe UI", Inter, sans-serif;
 	letter-spacing: 0.01em;
 }
