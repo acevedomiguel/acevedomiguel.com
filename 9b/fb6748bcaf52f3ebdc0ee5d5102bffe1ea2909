@@ -1,0 +1,21 @@
+pages/projects/index.tsx
+  s_754b8d9dd8c257::t_d64751f276588d 1-49
+tests/pages/projects.test.tsx
+  s_754b8d9dd8c257::t_ccf259668da269 1-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9bfb6748bcaf52f3ebdc0ee5d5102bffe1ea2909",
+  "prompts": {},
+  "sessions": {
+    "s_754b8d9dd8c257": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dce8226e3ffedHEH7VrBWoB3TL",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
