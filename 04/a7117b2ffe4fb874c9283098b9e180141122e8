@@ -1,0 +1,47 @@
+lib/profile.ts
+  s_577ce82f47c416::t_5a63b6da9d4e0e 1-14
+components/profile-heading.test.tsx
+  s_577ce82f47c416::t_0bfce21ac938f9 1-58
+components/profile-heading.tsx
+  s_577ce82f47c416::t_ade475bd9aa41d 1-13,16-17,19-20,25-33
+  s_577ce82f47c416::t_03f5dd24dc191c 14-15,18,21-24
+components/resume/PersonalInfo.tsx
+  s_577ce82f47c416::t_60a8402fcfb298 5,25-26
+components/resume/index.tsx
+  s_577ce82f47c416::t_2a425af07610ee 14
+tests/pages/home.test.tsx
+  s_577ce82f47c416::t_0ac7733206a33c 3
+  s_577ce82f47c416::t_62a01ac7bea53f 22-30
+pages/index.tsx
+  s_577ce82f47c416::t_a4d44260f86f00 6-7
+  s_577ce82f47c416::t_87736d6695e033 52,54-56
+styles/index.css
+  s_577ce82f47c416::t_5403a92304e255 42-46,76-81,83-87
+  s_577ce82f47c416::t_1cd5ea65b13b41 144,153
+  s_577ce82f47c416::t_cdd51652b7333e 36-41,47-56,58,62-65,69-72,82,88,90,97
+  s_1af6c45721779e::t_2172596fbb52ce 89
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "04a7117b2ffe4fb874c9283098b9e180141122e8",
+  "prompts": {},
+  "sessions": {
+    "s_1af6c45721779e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b22781b-ba46-47ff-8c67-743ae4d1e8d3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    },
+    "s_577ce82f47c416": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dd1073c98ffeNdOt1IYNoZy9ux",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
