@@ -100,6 +100,21 @@ export const seoConfig: SEOConfig = {
 			],
 			structuredDataTypes: ["Person", "ContactPoint"],
 		},
+		projects: {
+			title: "Projects - Acevedo Miguel | Software and Hardware",
+			description:
+				"Software and hardware projects built by Acevedo Miguel: developer tools, IoT and infrastructure, listed newest first.",
+			keywords: [
+				"Projects",
+				"Portfolio",
+				"Software Projects",
+				"Hardware Projects",
+				"IoT",
+				"DevOps",
+				"Acevedo Miguel",
+			],
+			structuredDataTypes: ["Person"],
+		},
 	},
 	defaults: {
 		titleTemplate: "%s | Acevedo Miguel",

@@ -9,7 +9,7 @@ export default function Projects() {
 
 	return (
 		<Layout
-			pageType="generic"
+			pageType="projects"
 			title="Projects - Acevedo Miguel | Software and Hardware"
 			description="Software and hardware projects built by Acevedo Miguel, listed newest first."
 		>

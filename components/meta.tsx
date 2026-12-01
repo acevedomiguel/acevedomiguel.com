@@ -5,7 +5,7 @@ import { SEOManager } from "../lib/seo";
 interface MetaProps {
 	description?: string;
 	title?: string;
-	pageType?: "home" | "resume" | "contact" | "generic";
+	pageType?: "home" | "resume" | "contact" | "projects" | "generic";
 	/** Preload /profile.webp — only pages that render it (e.g. /links) should set this. */
 	preloadProfileImage?: boolean;
 }

@@ -121,7 +121,7 @@ describe("Homepage", () => {
 		).toHaveAttribute("href", "/projects");
 	});
 
-	it("anchors the section so the top bar Projects link resolves", () => {
+	it("anchors the Selected work section for deep links", () => {
 		const { container } = render(<Index />);
 
 		expect(container.querySelector("#selected-work")).toBeInTheDocument();
