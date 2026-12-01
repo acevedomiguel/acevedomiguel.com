@@ -14,9 +14,9 @@ export default function AreaExpertise() {
             Architectural Design
           </h3>
           <ul className="expertise-list text-gray-600 space-y-1.5">
-            <li>Serverless Architecture Patterns</li>
-            <li>Event-Driven IoT Core</li>
-            <li>Multi-Region Resilience</li>
+            <li>Serverless &amp; Event-Driven Architecture</li>
+            <li>IoT Platforms &amp; Device Integration</li>
+            <li>Multi-Region, High-Availability Systems</li>
           </ul>
         </div>
 
@@ -25,9 +25,9 @@ export default function AreaExpertise() {
             DevOps &amp; Automation
           </h3>
           <ul className="expertise-list text-gray-600 space-y-1.5">
-            <li>Zero-Touch CI/CD</li>
-            <li>Infrastructure as Code</li>
-            <li>Security Hardening</li>
+            <li>CI/CD Pipeline Design &amp; Optimization</li>
+            <li>Infrastructure as Code (CDK &amp; Terraform)</li>
+            <li>Observability &amp; Production Operations</li>
           </ul>
         </div>
 
@@ -37,8 +37,8 @@ export default function AreaExpertise() {
           </h3>
           <ul className="expertise-list text-gray-600 space-y-1.5">
             <li>Cloud Cost Optimization</li>
-            <li>Technical Governance</li>
-            <li>Modernization Roadmaps</li>
+            <li>Technical Leadership &amp; Mentoring</li>
+            <li>Platform Modernization</li>
           </ul>
         </div>
       </div>
