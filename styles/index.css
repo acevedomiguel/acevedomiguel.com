@@ -33,32 +33,70 @@ body {
 	color: #111827;
 }
 
+/* ---------------------------------------------------------------------------
+   Shared editorial typography
+   The homepage (.editorial-page) and the resume (.resume-page) use one serif
+   body face, one interface face and one body scale, defined here together so the
+   two pages cannot drift apart again.
+
+   The body-copy rule lives in Tailwind's `base` layer on purpose. Tailwind v4
+   emits its utilities into `@layer utilities`, and unlayered rules out-rank every
+   layer — so an unlayered `.page p` rule silently beat the `text-sm` on the role
+   line (that is how the homepage role rendered at body size). Inside `base`,
+   a utility on the same element wins as written.
+--------------------------------------------------------------------------- */
+:root {
+	--editorial-serif: Charter, "Iowan Old Style", "Palatino Linotype", Palatino,
+		"Book Antiqua", Georgia, "Times New Roman", serif;
+	--editorial-ui: "Avenir Next", Avenir, "Segoe UI", Inter, sans-serif;
+	--editorial-body-size: clamp(1rem, 0.97rem + 0.2vw, 1.1rem);
+	--editorial-body-leading: 1.8;
+}
+
+.editorial-page,
 .resume-page {
-	font-family: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+	font-family: var(--editorial-serif);
 	color: #1f2937;
 }
 
+/* Interface face: headings, the profile role line and any explicit UI text. */
+.editorial-page h1,
+.editorial-page h2,
+.editorial-page h3,
 .resume-page h1,
 .resume-page h2,
 .resume-page h3,
-.resume-page .resume-ui {
-	font-family: "Avenir Next", Avenir, "Segoe UI", Inter, sans-serif;
+.profile-role,
+.editorial-ui,
+.resume-ui {
+	font-family: var(--editorial-ui);
 	letter-spacing: 0.01em;
 }
 
+@layer base {
+	/* Body copy: identical scale and leading on both pages. */
+	:where(.editorial-page, .resume-page) :where(p, li) {
+		font-size: var(--editorial-body-size);
+		line-height: var(--editorial-body-leading);
+	}
+
+	/* ...except the expertise grid, which stays compact. */
+	:where(.editorial-page, .resume-page) .expertise-list li {
+		font-size: 0.96rem;
+		line-height: 1.6;
+	}
+}
+
+.editorial-page a,
 .resume-page a {
 	color: #1e3a8a;
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.16em;
 }
 
+.editorial-page a:hover,
 .resume-page a:hover {
 	color: #1d4ed8;
-}
-
-.resume-page .resume-content {
-	font-size: 1.06rem;
-	line-height: 1.82;
 }
 
 .resume-page .resume-section {
@@ -78,40 +116,6 @@ body {
 .resume-page .resume-meta {
 	font-size: 0.85rem;
 	color: #6b7280;
-}
-
-.editorial-page {
-	font-family: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
-	color: #1f2937;
-}
-
-.editorial-page h1,
-.editorial-page h2,
-.editorial-page h3,
-.editorial-ui {
-	font-family: "Avenir Next", Avenir, "Segoe UI", Inter, sans-serif;
-	letter-spacing: 0.01em;
-}
-
-.editorial-page p,
-.editorial-page li {
-	font-size: clamp(1rem, 0.97rem + 0.2vw, 1.1rem);
-	line-height: 1.8;
-}
-
-.editorial-page .expertise-list li {
-	font-size: 0.96rem;
-	line-height: 1.6;
-}
-
-.editorial-page a {
-	color: #1e3a8a;
-	text-decoration-thickness: 1px;
-	text-underline-offset: 0.16em;
-}
-
-.editorial-page a:hover {
-	color: #1d4ed8;
 }
 
 .editorial-page a.editorial-button-primary,
@@ -137,7 +141,7 @@ body {
 }
 
 .contact-info-heading {
-	font-family: "Avenir Next", Avenir, "Segoe UI", Inter, sans-serif;
+	font-family: var(--editorial-ui);
 	font-size: 1.5rem;
 	font-weight: 600;
 	letter-spacing: 0.01em;
@@ -146,7 +150,7 @@ body {
 }
 
 .contact-info-grid {
-	font-family: "Avenir Next", Avenir, "Segoe UI", Inter, sans-serif;
+	font-family: var(--editorial-ui);
 	font-size: 0.85rem;
 	line-height: 1.45;
 	color: #6b7280;

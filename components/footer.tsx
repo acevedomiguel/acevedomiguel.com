@@ -10,14 +10,6 @@ const SOCIAL_LINKS = [
 		href: "https://github.com/acevedomiguel",
 	},
 	{
-		name: "Codeberg",
-		href: "https://codeberg.org/acevedomiguel",
-	},
-	{
-		name: "GitLab",
-		href: "https://gitlab.com/acevedomiguel/",
-	},
-	{
 		name: "Stack Overflow",
 		href: "https://stackoverflow.com/users/599036/miguel-angel-acevedo",
 	},
