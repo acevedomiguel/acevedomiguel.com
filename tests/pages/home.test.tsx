@@ -129,6 +129,38 @@ describe("Homepage", () => {
 		expect(screen.getAllByText("Areas of expertise")).toHaveLength(1);
 	});
 
+	it("lists the revised expertise categories and items in order", () => {
+		render(<Index />);
+
+		const section = screen.getByRole("region", { name: "Areas of expertise" });
+		const items = within(section)
+			.getAllByRole("listitem")
+			.map((item) => item.textContent);
+
+		expect(items).toEqual([
+			"Serverless & Event-Driven Architecture",
+			"IoT Platforms & Device Integration",
+			"Multi-Region, High-Availability Systems",
+			"CI/CD Pipeline Design & Optimization",
+			"Infrastructure as Code (CDK & Terraform)",
+			"Observability & Production Operations",
+		]);
+	});
+
+	it("drops the vague expertise phrases", () => {
+		render(<Index />);
+
+		for (const phrase of [
+			"Serverless Architecture Patterns",
+			"Zero-Touch CI/CD",
+			"Technical Governance",
+			"Modernization Roadmaps",
+			"Security Hardening",
+		]) {
+			expect(screen.queryByText(phrase)).not.toBeInTheDocument();
+		}
+	});
+
 	it("has no Background section", () => {
 		render(<Index />);
 
