@@ -60,6 +60,12 @@ describe("Resume page", () => {
 		expect(container.querySelector("main")).toHaveClass("pt-10");
 	});
 
+	it("shows the full address, city and region, like the contact page", () => {
+		render(<Index resume={resume} />);
+
+		expect(screen.getByText("Kowloon, Hong Kong")).toBeInTheDocument();
+	});
+
 	it("renders every role from the resume data", () => {
 		render(<Index resume={resume} />);
 

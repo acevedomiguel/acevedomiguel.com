@@ -64,12 +64,17 @@ const PersonalInfo: React.FC<PersonalInfoProps> = ({ basics }) => {
 					)}
 
 					{/* Location */}
-					{basics.location?.region && (
-						<div className="flex items-center">
-							<FaMapMarkerAlt className="inline mr-2 text-gray-600" />
-							<span>{basics.location.region}</span>
-						</div>
-					)}
+					{basics.location &&
+						(basics.location.city || basics.location.region) && (
+							<div className="flex items-center">
+								<FaMapMarkerAlt className="inline mr-2 text-gray-600" aria-hidden="true" />
+								<span>
+									{[basics.location.city, basics.location.region]
+										.filter(Boolean)
+										.join(", ")}
+								</span>
+							</div>
+						)}
 
 					{/* Website */}
 					{basics.url && (
