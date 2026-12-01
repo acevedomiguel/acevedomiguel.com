@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import type { IconType } from "react-icons";
-import { FaDesktop, FaMoon, FaSun } from "react-icons/fa";
+import { FaCircleHalfStroke, FaMoon, FaSun } from "react-icons/fa6";
 
 /** The three states the toggle cycles through. */
 type ThemeMode = "system" | "light" | "dark";
@@ -20,7 +20,7 @@ const MODE_LABEL: Record<ThemeMode, string> = {
 };
 
 const MODE_ICON: Record<ThemeMode, IconType> = {
-	system: FaDesktop,
+	system: FaCircleHalfStroke,
 	light: FaSun,
 	dark: FaMoon,
 };
