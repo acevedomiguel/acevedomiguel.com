@@ -7,6 +7,10 @@ jest.mock("next/router", () => ({
 	useRouter: () => ({ pathname: mockPathname() }),
 }));
 
+jest.mock("next-themes", () => ({
+	useTheme: () => ({ theme: "system", setTheme: jest.fn() }),
+}));
+
 beforeEach(() => {
 	mockPathname.mockReturnValue("/");
 });
@@ -97,5 +101,17 @@ describe("Nav", () => {
 		expect(screen.getByRole("link", { name: "Projects" })).not.toHaveAttribute(
 			"aria-current",
 		);
+	});
+
+	it("places the theme toggle after the navigation links", () => {
+		render(<Nav />);
+
+		const toggle = screen.getByRole("button", { name: /^Theme: system/ });
+		const nav = screen.getByRole("navigation", { name: "Primary" });
+
+		expect(toggle).toBeInTheDocument();
+		expect(
+			nav.compareDocumentPosition(toggle) & Node.DOCUMENT_POSITION_FOLLOWING,
+		).toBeTruthy();
 	});
 });

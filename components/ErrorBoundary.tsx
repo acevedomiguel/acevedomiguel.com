@@ -57,19 +57,19 @@ class ErrorBoundary extends Component<Props, State> {
 			// Default fallback UI
 			return (
 				<div className="min-h-screen flex items-center justify-center p-6">
-					<div className="max-w-md w-full bg-red-50 border border-red-200 rounded-sm p-6 text-center">
-						<h2 className="text-2xl font-bold text-red-800 mb-3">
+					<div className="max-w-md w-full bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-sm p-6 text-center">
+						<h2 className="text-2xl font-bold text-red-800 dark:text-red-200 mb-3">
 							Oops! Something went wrong
 						</h2>
-						<p className="text-red-600 mb-4">
+						<p className="text-red-600 dark:text-red-300 mb-4">
 							We encountered an unexpected error. Please try refreshing the page.
 						</p>
 						{this.state.error && (
 							<details className="text-left mb-4">
-								<summary className="cursor-pointer text-sm text-red-700 hover:text-red-900">
+								<summary className="cursor-pointer text-sm text-red-700 dark:text-red-300 hover:text-red-900 dark:hover:text-red-100">
 									Error details
 								</summary>
-								<pre className="mt-2 text-xs bg-red-100 p-2 rounded-sm overflow-auto">
+								<pre className="mt-2 text-xs bg-red-100 dark:bg-red-950/60 text-red-900 dark:text-red-200 p-2 rounded-sm overflow-auto">
 									{this.state.error.message}
 								</pre>
 							</details>
@@ -85,7 +85,7 @@ class ErrorBoundary extends Component<Props, State> {
 							<button
 								type="button"
 								onClick={this.handleReset}
-								className="bg-white hover:bg-gray-50 text-red-600 border border-red-600 px-6 py-2 rounded-sm transition-colors"
+								className="bg-surface hover:bg-gray-50 text-red-600 dark:text-red-300 border border-red-600 dark:border-red-500 px-6 py-2 rounded-sm transition-colors"
 							>
 								Try Again
 							</button>
