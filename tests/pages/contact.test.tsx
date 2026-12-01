@@ -38,6 +38,14 @@ describe("Contact page", () => {
 		expect(screen.getByText(/kowloon, hong kong/i)).toBeInTheDocument();
 	});
 
+	it("uses the shared page-title typography for the heading", () => {
+		render(<Index />);
+
+		expect(
+			screen.getByRole("heading", { level: 1, name: "Contact Me" }),
+		).toHaveClass("text-[26px]", "sm:text-[30px]");
+	});
+
 	it("keeps the resume download section", () => {
 		render(<Index />);
 

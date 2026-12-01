@@ -13,6 +13,7 @@ import { CgWebsite } from "react-icons/cg";
 import posthog from "posthog-js";
 import Container from "../../components/container";
 import Layout from "../../components/layout";
+import PageTitle from "../../components/page-title";
 import { portfolioLogger } from "../../lib/posthog-logs";
 
 const posthogConfigured = Boolean(
@@ -53,12 +54,10 @@ export default function Index() {
 			</Head>
 			<Container>
         <main role="main" id="main-content">
-          <article className="editorial-page max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-            <header className="mb-8">
-              <h1 className="text-4xl sm:text-5xl font-semibold text-gray-900 mb-4 editorial-ui">
-                Contact Me
-              </h1>
-              <p className="text-gray-600">
+          <article className="editorial-page mx-auto max-w-3xl px-4 py-10 sm:px-6">
+            <header>
+              <PageTitle className="mb-4">Contact Me</PageTitle>
+              <p>
                 I&apos;m open to work. DevOps, backend development and IoT projects
                 are the best fit. Based in Hong Kong, working with teams
                 worldwide.
@@ -66,10 +65,11 @@ export default function Index() {
             </header>
 
             <section
+              className="mt-9 border-t border-gray-200 pt-6"
               aria-labelledby="contact-methods"
             >
               <div>
-                <h2 id="contact-methods" className="contact-info-heading mb-4">
+                <h2 id="contact-methods" className="editorial-ui mb-3.5 text-[16.5px] font-semibold sm:text-lg">
                   Contact Information
                 </h2>
 
@@ -173,10 +173,10 @@ export default function Index() {
             </section>
 
             <section
-              className="mt-12 pt-8 border-t border-gray-200"
+              className="mt-9 border-t border-gray-200 pt-6"
               aria-labelledby="resume-download"
             >
-              <h2 id="resume-download" className="text-2xl font-semibold mb-4 editorial-ui">
+              <h2 id="resume-download" className="editorial-ui mb-3.5 text-[16.5px] font-semibold sm:text-lg">
                 Resume Download
               </h2>
 
