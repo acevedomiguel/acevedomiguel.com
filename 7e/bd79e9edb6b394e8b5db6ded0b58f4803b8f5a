@@ -1,0 +1,56 @@
+components/nav.tsx
+  s_a4a378b47d8a9b::t_eeebf32336d11f 4
+  s_a4a378b47d8a9b::t_5d709da408f523 35,50,54-77,79-80
+components/theme-toggle.test.tsx
+  s_a4a378b47d8a9b::t_6f8cd3005e55e9 1-74
+pages/resume/print.tsx
+  s_a4a378b47d8a9b::t_ec29011e9ead22 23
+pages/index.tsx
+  s_a4a378b47d8a9b::t_bf2abbe1c361bb 68,76
+package.json
+  s_a4a378b47d8a9b::t_a9badd54fe5b78 16
+components/ErrorBoundary.tsx
+  s_a4a378b47d8a9b::t_a21202c0386c82 88
+  s_a4a378b47d8a9b::t_df88afb8b2d99b 60-61,64,69,72
+styles/index.css
+  s_a4a378b47d8a9b::t_edee581f0a616a 180,187,191,201,206,209-211,213-231,234-236,240,242,251,258,263,268,279
+  s_a4a378b47d8a9b::t_82ef1a7d21e69f 29-113
+  s_a4a378b47d8a9b::t_07baf8cbcc4629 117,121
+  s_a4a378b47d8a9b::t_458765196f2819 147
+  s_a4a378b47d8a9b::t_9de6998a6ee3cc 3-6
+pages/_app.tsx
+  s_a4a378b47d8a9b::t_11a5a3586cee40 3
+  s_a4a378b47d8a9b::t_ea40b8c4f5d233 46-55
+components/layout.tsx
+  s_a4a378b47d8a9b::t_28705a5a9b46ef 37
+pages/404.tsx
+  s_a4a378b47d8a9b::t_82e57143aadfa3 36,47,58
+components/linktree/button.tsx
+  s_a4a378b47d8a9b::t_67b0b99e02c4c1 21-22
+pages/contact/index.tsx
+  s_a4a378b47d8a9b::t_3ae99ebd8855c8 187,202
+components/theme-toggle.tsx
+  s_a4a378b47d8a9b::t_5282e2d66eb1da 2-31,42,44-46,54-68
+  s_a4a378b47d8a9b::t_b6cfecdf0ee868 1,32-41,43,47-53
+components/nav.test.tsx
+  s_a4a378b47d8a9b::t_5153aef3b55791 10-13
+  s_a4a378b47d8a9b::t_92aae57c491481 105-116
+package-lock.json
+  s_a4a378b47d8a9b::t_2beac09195a9cf 10,9075-9084
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7ebd79e9edb6b394e8b5db6ded0b58f4803b8f5a",
+  "prompts": {},
+  "sessions": {
+    "s_a4a378b47d8a9b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dd0834ae5ffeWlzvgl7r0kD2pW",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
