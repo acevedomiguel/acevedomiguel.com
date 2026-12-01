@@ -3,6 +3,8 @@ import Image from "next/image";
 import Container from "../components/container";
 import Layout from "../components/layout";
 import AreaExpertise from "../components/area_expertise";
+import ProfileHeading from "../components/profile-heading";
+import { PROFILE } from "../lib/profile";
 
 const PROJECTS = [
 	{
@@ -47,16 +49,11 @@ export default function Index() {
 				<main id="main-content">
 					<article className="editorial-page mx-auto max-w-3xl px-4 py-10 sm:px-6">
 						<section aria-labelledby="page-title">
-							<h1
+							<ProfileHeading
 								id="page-title"
-								className="mb-1.5 text-[26px] leading-[1.15] font-semibold tracking-[-0.012em] sm:text-[30px]"
-							>
-								Acevedo Miguel Angel
-							</h1>
-
-							<p className="editorial-ui mb-4 text-sm font-medium text-gray-700 sm:text-[15px]">
-								Cloud Architect and DevOps Engineer
-							</p>
+								name={PROFILE.name}
+								role={PROFILE.role}
+							/>
 
 							<p className="mb-5">
 								I design serverless, high-availability infrastructure, with over 20

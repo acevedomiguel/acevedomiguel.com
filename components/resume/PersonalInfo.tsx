@@ -2,6 +2,7 @@ import Link from "next/link";
 import type React from "react";
 import { CgWebsite } from "react-icons/cg";
 import { FaEnvelope, FaLinkedin, FaMapMarkerAlt, FaPhone } from "react-icons/fa";
+import ProfileHeading from "../profile-heading";
 import type { ResumeData } from "../../types/resumedata";
 
 interface PersonalInfoProps {
@@ -21,11 +22,8 @@ interface PersonalInfoProps {
 const PersonalInfo: React.FC<PersonalInfoProps> = ({ basics }) => {
 	return (
 		<div className="mb-8">
-			{/* Name and Title */}
-			<h1 className="mb-1.5 text-[26px] leading-tight font-semibold sm:text-[30px]">
-				{basics.name}
-			</h1>
-			<p className="mb-5 text-sm font-medium text-gray-700 sm:text-[15px]">{basics.label}</p>
+			{/* Name and role, shared with the homepage */}
+			<ProfileHeading name={basics.name} role={basics.label} />
 
 			{/* Professional Summary */}
 			<p className="mb-6">{basics.summary}</p>
