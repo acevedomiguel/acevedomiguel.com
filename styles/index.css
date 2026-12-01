@@ -47,13 +47,15 @@
 
 /* ---------------------------------------------------------------------------
    Dark theme
-   next-themes puts `.dark` on <html>. Redefining the neutral and sky ramps here
-   flips every `text-gray-*`, `border-gray-*`, `bg-gray-*` and `text-sky-*`
-   utility at once, because Tailwind v4 compiles those to `var(--color-*)` — see
-   the utilities layer, not per-component `dark:` overrides.
-   `.theme-light` re-pins the light ramp for a subtree that must stay light
-   regardless of the visitor's choice — currently /resume/print, so the generated
-   PDF never depends on the selected theme.
+   next-themes puts `.dark` on <html>. Redefining the full neutral and sky ramps
+   here flips every `text-gray-*` / `border-gray-*` / `bg-gray-*` / `*-sky-*`
+   utility at once, because Tailwind v4 compiles those to `var(--color-*)` — no
+   per-component `dark:` overrides needed. Redefine the WHOLE ramp, not just the
+   stops in use today, so a new `bg-sky-100` cannot silently fall through to a
+   near-white light value on a dark surface.
+   `.theme-light` mirrors this block to re-pin the light ramp for a subtree that
+   must stay light regardless of the visitor's choice — currently /resume/print,
+   so the generated PDF never depends on the selected theme.
 --------------------------------------------------------------------------- */
 .dark {
   color-scheme: dark;
@@ -78,10 +80,19 @@
   --color-gray-700: #cbd2dc;
   --color-gray-800: #e5e7eb;
   --color-gray-900: #f3f4f6;
+  --color-gray-950: #ffffff;
 
+  --color-sky-50: #0c1a26;
+  --color-sky-100: #10222f;
+  --color-sky-200: #16324a;
+  --color-sky-300: #7dd3fc;
+  --color-sky-400: #56c2f5;
+  --color-sky-500: #38bdf8;
   --color-sky-600: #7dd3fc;
   --color-sky-700: #38bdf8;
+  --color-sky-800: #bae6fd;
   --color-sky-900: #7dd3fc;
+  --color-sky-950: #e0f2fe;
 }
 
 .theme-light {
@@ -107,10 +118,19 @@
   --color-gray-700: #374151;
   --color-gray-800: #1f2937;
   --color-gray-900: #111827;
+  --color-gray-950: #030712;
 
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #e0f2fe;
+  --color-sky-200: #bae6fd;
+  --color-sky-300: #7dd3fc;
+  --color-sky-400: #38bdf8;
+  --color-sky-500: #0ea5e9;
   --color-sky-600: #0284c7;
   --color-sky-700: #0369a1;
+  --color-sky-800: #075985;
   --color-sky-900: #0c4a6e;
+  --color-sky-950: #082f49;
 }
 
 body {
@@ -278,7 +298,15 @@ textarea:focus-visible,
 select:focus-visible {
 	outline: 2px solid var(--color-focus);
 	outline-offset: 2px;
-	border-radius: 2px;
+}
+
+/* The PDF is generated with `page.pdf()` (print media). Pin the page canvas to
+   white so a dark preference can never paint bands in the margins, on top of the
+   `.theme-light` subtree reset. */
+@media print {
+	body {
+		background-color: #ffffff;
+	}
 }
 
 .react-icons {
