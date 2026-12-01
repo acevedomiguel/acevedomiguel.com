@@ -30,17 +30,6 @@ export default function AreaExpertise() {
             <li>Observability &amp; Production Operations</li>
           </ul>
         </div>
-
-        <div>
-          <h3 className="editorial-ui text-sm font-medium text-gray-900 mb-3">
-            Strategic Leadership
-          </h3>
-          <ul className="expertise-list text-gray-600 space-y-2.5">
-            <li>Cloud Cost Optimization</li>
-            <li>Technical Leadership &amp; Mentoring</li>
-            <li>Platform Modernization</li>
-          </ul>
-        </div>
       </div>
     </div>
   );

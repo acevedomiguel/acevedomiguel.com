@@ -144,9 +144,6 @@ describe("Homepage", () => {
 			"CI/CD Pipeline Design & Optimization",
 			"Infrastructure as Code (CDK & Terraform)",
 			"Observability & Production Operations",
-			"Cloud Cost Optimization",
-			"Technical Leadership & Mentoring",
-			"Platform Modernization",
 		]);
 	});
 
