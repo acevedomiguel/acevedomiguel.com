@@ -40,7 +40,7 @@ describe("Nav", () => {
 		);
 		expect(within(nav).getByRole("link", { name: "Projects" })).toHaveAttribute(
 			"href",
-			"/#selected-work",
+			"/projects",
 		);
 		expect(within(nav).getByRole("link", { name: "Contact" })).toHaveAttribute(
 			"href",
@@ -92,7 +92,7 @@ describe("Nav", () => {
 		);
 	});
 
-	it("marks the home link on the homepage and leaves the hash link alone", () => {
+	it("marks the home link on the homepage and leaves the Projects link alone", () => {
 		render(<Nav />);
 
 		expect(
@@ -100,6 +100,16 @@ describe("Nav", () => {
 		).toHaveAttribute("aria-current", "page");
 		expect(screen.getByRole("link", { name: "Projects" })).not.toHaveAttribute(
 			"aria-current",
+		);
+	});
+
+	it("marks the Projects link on the projects page", () => {
+		mockPathname.mockReturnValue("/projects");
+		render(<Nav />);
+
+		expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute(
+			"aria-current",
+			"page",
 		);
 	});
 
