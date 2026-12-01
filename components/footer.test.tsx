@@ -14,8 +14,6 @@ jest.mock("next/router", () => ({
 const socialNames = [
 	/^LinkedIn/,
 	/^GitHub/,
-	/^Codeberg/,
-	/^GitLab/,
 	/^Stack Overflow/,
 	/^Instagram/,
 ];
@@ -34,8 +32,6 @@ describe("Footer", () => {
 		expect(labels).toEqual([
 			"LinkedIn",
 			"GitHub",
-			"Codeberg",
-			"GitLab",
 			"Stack Overflow",
 			"Instagram",
 			"All links",
