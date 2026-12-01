@@ -20,7 +20,7 @@ export default function ResumePrint({ resume }: ResumePrintProps) {
 				<meta name="robots" content="noindex, nofollow" />
 			</Head>
 			<div
-				className="w-full min-h-screen bg-white text-gray-900 px-2 py-4"
+				className="theme-light w-full min-h-screen bg-white text-gray-900 px-2 py-4"
 				style={{ fontFamily: "Helvetica, Arial, sans-serif" }}
 				data-print-ready="true"
 			>

@@ -65,7 +65,7 @@ export default function Index() {
 							<div className="editorial-ui flex flex-col gap-2.5 sm:flex-row sm:gap-3">
 								<a
 									href="/resume"
-									className="editorial-button-primary bg-sky-900 hover:bg-sky-700 text-white text-sm py-3 px-6 rounded-full transition-colors text-center"
+									className="editorial-button-primary text-sm py-3 px-6 rounded-full transition-colors text-center"
 									title="View my complete professional resume"
 								>
 									View resume
@@ -73,7 +73,7 @@ export default function Index() {
 
 								<a
 									href="/contact"
-									className="inline-flex items-center justify-center bg-white hover:bg-gray-50 text-sky-900 border border-sky-900 text-sm py-3 px-6 rounded-full transition-colors"
+									className="editorial-button-secondary inline-flex items-center justify-center text-sm py-3 px-6 rounded-full transition-colors"
 									title="Contact me about roles and projects"
 								>
 									Contact me
