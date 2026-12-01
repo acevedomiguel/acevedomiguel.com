@@ -10,7 +10,7 @@
  *
  * An optional `action` renders on the same line as the name, aligned to the right
  * (used by the resume for the download link). With no `action` the output is
- * byte-for-byte what it always was, so the homepage is unaffected.
+ * visually identical to before, so the homepage is unaffected.
  */
 import PageTitle from "./page-title";
 

@@ -43,7 +43,13 @@ describe("Contact page", () => {
 
 		expect(
 			screen.getByRole("heading", { level: 1, name: "Contact Me" }),
-		).toHaveClass("text-[26px]", "sm:text-[30px]");
+		).toHaveClass(
+			"text-[26px]",
+			"leading-[1.15]",
+			"font-semibold",
+			"tracking-[-0.012em]",
+			"sm:text-[30px]",
+		);
 	});
 
 	it("keeps the resume download section", () => {

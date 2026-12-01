@@ -8,8 +8,9 @@ interface PageTitleProps {
 /**
  * The page <h1>, shared by every page so the title size, typography and colour
  * cannot drift apart. The values mirror the name line on the homepage
- * (`ProfileHeading`); colour is inherited from `.editorial-page` (gray-800), the
- * same as the homepage name.
+ * (`ProfileHeading`). Colour is inherited from `.editorial-page` (gray-800) on
+ * pages that use it; a page outside `.editorial-page` (e.g. Sitemap) passes
+ * `text-gray-800` explicitly.
  */
 export default function PageTitle({ children, id, className = "" }: PageTitleProps) {
 	const classes = [

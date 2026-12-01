@@ -31,6 +31,9 @@ describe("Projects page", () => {
 
 		expect(screen.getByRole("heading", { level: 1 })).toHaveClass(
 			"text-[26px]",
+			"leading-[1.15]",
+			"font-semibold",
+			"tracking-[-0.012em]",
 			"sm:text-[30px]",
 		);
 	});
