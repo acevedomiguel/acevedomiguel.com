@@ -41,6 +41,8 @@ export default function Nav() {
 					aria-label="Acevedo Miguel Angel — home"
 					aria-current={onHome ? "page" : undefined}
 				>
+					{/* The signature is a black monochrome SVG (fill:#000000), so it
+					    simply inverts on dark surfaces. Revisit if it gains colour. */}
 					<Image
 						src="/signature.svg"
 						alt=""

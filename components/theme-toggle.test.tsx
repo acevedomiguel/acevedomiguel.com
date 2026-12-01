@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import userEvent from "@testing-library/user-event";
 import ThemeToggle from "./theme-toggle";
 
@@ -70,5 +71,17 @@ describe("ThemeToggle", () => {
 		await user.click(screen.getByRole("button"));
 
 		expect(mockSetTheme).toHaveBeenCalledWith(to);
+	});
+
+	it("renders theme-independent markup on the server, so hydration cannot mismatch", () => {
+		// On the server next-themes cannot read localStorage, so whatever the
+		// stored preference is, the first render must look the same to avoid a
+		// hydration mismatch (see `useSyncExternalStore` in the component).
+		mockTheme = "dark";
+
+		const html = renderToString(<ThemeToggle />);
+
+		expect(html).toContain("Theme: system. Switch to light mode.");
+		expect(html).not.toContain("Theme: dark");
 	});
 });
