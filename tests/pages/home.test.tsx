@@ -52,39 +52,50 @@ describe("Homepage", () => {
 		expect(screen.queryByText(/download resume/i)).not.toBeInTheDocument();
 	});
 
-	it("lists DashBurn and Burn Blocks, each linking to its public page", () => {
+	it("shows exactly one selected project on the homepage", () => {
 		render(<Index />);
 
 		const section = screen.getByRole("region", { name: "Selected work" });
-		const links = within(section).getAllByRole("link");
+		const links = within(section)
+			.getAllByRole("link")
+			.filter((link) => link.textContent?.includes("DashBurn") || link.textContent?.includes("Burn Blocks"));
 
-		expect(links).toHaveLength(2);
+		expect(links).toHaveLength(1);
+	});
 
-		expect(links[0]).toHaveAccessibleName(/DashBurn/);
-		expect(links[0]).toHaveAttribute(
+	it("features DashBurn, linking to its public page", () => {
+		render(<Index />);
+
+		const section = screen.getByRole("region", { name: "Selected work" });
+		const link = within(section).getByRole("link", { name: /DashBurn/ });
+
+		expect(link).toHaveAttribute(
 			"href",
 			"https://acevedomiguel.github.io/dashburn/",
 		);
-
-		expect(links[1]).toHaveAccessibleName(/Burn Blocks/);
-		expect(links[1]).toHaveAttribute(
-			"href",
-			"https://acevedomiguel.github.io/burnblocks/",
-		);
 	});
 
-	it("opens each project in a new tab without handing over the opener", () => {
+	it("shows the featured project's type and date", () => {
+		render(<Index />);
+
+		const section = within(
+			screen.getByRole("region", { name: "Selected work" }),
+		);
+
+		expect(section.getByText("Software · November 2026")).toBeInTheDocument();
+	});
+
+	it("opens the featured project in a new tab without handing over the opener", () => {
 		render(<Index />);
 
 		const section = screen.getByRole("region", { name: "Selected work" });
+		const link = within(section).getByRole("link", { name: /DashBurn/ });
 
-		for (const link of within(section).getAllByRole("link")) {
-			expect(link).toHaveAttribute("target", "_blank");
-			expect(link.getAttribute("rel")).toContain("noopener");
-		}
+		expect(link).toHaveAttribute("target", "_blank");
+		expect(link.getAttribute("rel")).toContain("noopener");
 	});
 
-	it("carries a one-line description per project", () => {
+	it("carries a one-line description for the featured project", () => {
 		render(<Index />);
 
 		const section = within(
@@ -96,11 +107,18 @@ describe("Homepage", () => {
 				"A read-only terminal dashboard that shows Kimi Code quota and OpenRouter credits side by side.",
 			),
 		).toBeInTheDocument();
+	});
+
+	it("links to the full projects page", () => {
+		render(<Index />);
+
+		const section = within(
+			screen.getByRole("region", { name: "Selected work" }),
+		);
+
 		expect(
-			section.getByText(
-				"Shared read-only Go libraries and a CLI for Kimi Code, OpenRouter and DeepSeek usage, credits and estimated runway.",
-			),
-		).toBeInTheDocument();
+			section.getByRole("link", { name: "View all projects" }),
+		).toHaveAttribute("href", "/projects");
 	});
 
 	it("anchors the section so the top bar Projects link resolves", () => {
