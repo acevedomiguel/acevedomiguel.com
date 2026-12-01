@@ -12,6 +12,8 @@
  * (used by the resume for the download link). With no `action` the output is
  * byte-for-byte what it always was, so the homepage is unaffected.
  */
+import PageTitle from "./page-title";
+
 interface ProfileHeadingProps {
 	name: string;
 	role: string;
@@ -23,12 +25,9 @@ interface ProfileHeadingProps {
 
 export default function ProfileHeading({ name, role, id, action }: ProfileHeadingProps) {
 	const heading = (
-		<h1
-			id={id}
-			className="mb-1.5 text-[26px] leading-[1.15] font-semibold tracking-[-0.012em] sm:text-[30px]"
-		>
+		<PageTitle id={id} className="mb-1.5">
 			{name}
-		</h1>
+		</PageTitle>
 	);
 
 	return (
