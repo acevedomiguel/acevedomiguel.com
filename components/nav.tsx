@@ -49,7 +49,7 @@ export default function Nav() {
 						width={152}
 						height={25}
 						priority
-						className="h-auto w-[124px] sm:w-[152px] dark:invert"
+						className="h-auto w-[132px] sm:w-[152px] dark:invert"
 					/>
 				</Link>
 
