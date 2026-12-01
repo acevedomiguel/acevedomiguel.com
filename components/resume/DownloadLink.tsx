@@ -22,7 +22,7 @@ export default function DownloadLink() {
 				}
 				portfolioLogger.resumeDownloadRequested("resume");
 			}}
-			className="resume-ui inline-flex min-h-11 shrink-0 items-center text-sm text-sky-900 underline transition-colors hover:text-sky-700"
+			className="resume-ui inline-flex min-h-11 shrink-0 items-center text-sm underline transition-colors"
 			title="Download my resume as a PDF"
 		>
 			Download PDF

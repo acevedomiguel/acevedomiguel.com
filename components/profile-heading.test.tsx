@@ -65,7 +65,10 @@ describe("ProfileHeading", () => {
 		render(<ProfileHeading name="Jane Doe" role="Engineer" />);
 
 		const heading = screen.getByRole("heading", { level: 1 });
+		const role = screen.getByText("Engineer");
 
+		// Without an action the h1 and role are direct siblings (no flex wrapper).
+		expect(heading.parentElement).toBe(role.parentElement);
 		expect(heading.parentElement).not.toHaveClass("justify-between");
 	});
 
