@@ -60,7 +60,7 @@ export default function Index() {
 								id="selected-work-heading"
 								className="editorial-ui mb-3.5 text-[16.5px] font-semibold sm:text-lg"
 							>
-								Selected work
+								Working on
 							</h2>
 
 							{featuredProject && (

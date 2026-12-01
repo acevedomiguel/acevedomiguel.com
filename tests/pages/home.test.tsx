@@ -55,7 +55,7 @@ describe("Homepage", () => {
 	it("shows exactly one selected project on the homepage", () => {
 		render(<Index />);
 
-		const section = screen.getByRole("region", { name: "Selected work" });
+		const section = screen.getByRole("region", { name: "Working on" });
 		const links = within(section)
 			.getAllByRole("link")
 			.filter((link) => link.textContent?.includes("DashBurn") || link.textContent?.includes("Burn Blocks"));
@@ -66,7 +66,7 @@ describe("Homepage", () => {
 	it("features DashBurn, linking to its public page", () => {
 		render(<Index />);
 
-		const section = screen.getByRole("region", { name: "Selected work" });
+		const section = screen.getByRole("region", { name: "Working on" });
 		const link = within(section).getByRole("link", { name: /DashBurn/ });
 
 		expect(link).toHaveAttribute(
@@ -79,7 +79,7 @@ describe("Homepage", () => {
 		render(<Index />);
 
 		const section = within(
-			screen.getByRole("region", { name: "Selected work" }),
+			screen.getByRole("region", { name: "Working on" }),
 		);
 
 		expect(section.getByText("Software · November 2026")).toBeInTheDocument();
@@ -88,7 +88,7 @@ describe("Homepage", () => {
 	it("opens the featured project in a new tab without handing over the opener", () => {
 		render(<Index />);
 
-		const section = screen.getByRole("region", { name: "Selected work" });
+		const section = screen.getByRole("region", { name: "Working on" });
 		const link = within(section).getByRole("link", { name: /DashBurn/ });
 
 		expect(link).toHaveAttribute("target", "_blank");
@@ -99,7 +99,7 @@ describe("Homepage", () => {
 		render(<Index />);
 
 		const section = within(
-			screen.getByRole("region", { name: "Selected work" }),
+			screen.getByRole("region", { name: "Working on" }),
 		);
 
 		expect(
@@ -113,7 +113,7 @@ describe("Homepage", () => {
 		render(<Index />);
 
 		const section = within(
-			screen.getByRole("region", { name: "Selected work" }),
+			screen.getByRole("region", { name: "Working on" }),
 		);
 
 		expect(
@@ -121,16 +121,16 @@ describe("Homepage", () => {
 		).toHaveAttribute("href", "/projects");
 	});
 
-	it("anchors the Selected work section for deep links", () => {
+	it("anchors the Working on section for deep links", () => {
 		const { container } = render(<Index />);
 
 		expect(container.querySelector("#selected-work")).toBeInTheDocument();
 	});
 
-	it("renders Selected work before Areas of expertise", () => {
+	it("renders Working on before Areas of expertise", () => {
 		render(<Index />);
 
-		const selectedWork = screen.getByRole("region", { name: "Selected work" });
+		const selectedWork = screen.getByRole("region", { name: "Working on" });
 		const expertise = screen.getByRole("heading", {
 			name: "Areas of expertise",
 		});
