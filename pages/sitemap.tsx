@@ -2,6 +2,7 @@ import Head from "next/head";
 import Breadcrumbs from "../components/Breadcrumbs";
 import Container from "../components/container";
 import Layout from "../components/layout";
+import PageTitle from "../components/page-title";
 
 export default function Sitemap() {
 	const sitePages = [
@@ -45,9 +46,9 @@ export default function Sitemap() {
 				<main role="main" id="main-content">
 					<article className="max-w-3xl mx-auto py-8">
 						<header className="mb-8">
-							<h1 className="text-3xl font-bold text-gray-900 mb-4">
+							<PageTitle className="mb-4 editorial-ui text-gray-800">
 								Site Map
-							</h1>
+							</PageTitle>
 							<p className="text-lg text-gray-600">
 								Navigate to all pages on acevedomiguel.com
 							</p>

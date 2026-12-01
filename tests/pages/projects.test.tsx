@@ -26,6 +26,15 @@ describe("Projects page", () => {
 		expect(headings[0]).toHaveTextContent("Projects");
 	});
 
+	it("uses the shared page-title typography, matching the homepage name", () => {
+		render(<Projects />);
+
+		expect(screen.getByRole("heading", { level: 1 })).toHaveClass(
+			"text-[26px]",
+			"sm:text-[30px]",
+		);
+	});
+
 	it("lists every project", () => {
 		render(<Projects />);
 
