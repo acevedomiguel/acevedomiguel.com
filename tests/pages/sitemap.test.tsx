@@ -3,6 +3,10 @@ import Sitemap from "../../pages/sitemap";
 
 jest.mock("../../components/meta", () => () => null);
 
+// Breadcrumbs pulls the whole lib/seo tree into the coverage run; it isn't what
+// this test is about.
+jest.mock("../../components/Breadcrumbs", () => () => null);
+
 jest.mock("next/router", () => ({
 	useRouter: () => ({
 		pathname: "/sitemap",
