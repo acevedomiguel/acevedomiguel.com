@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import Index from "../../pages/index";
+import { PROFILE } from "../../lib/profile";
 
 jest.mock("../../components/meta", () => () => null);
 
@@ -16,6 +17,15 @@ describe("Homepage", () => {
 		expect(headings).toHaveLength(1);
 		expect(headings[0]).toHaveTextContent("Acevedo Miguel Angel");
 		expect(headings[0]).not.toHaveClass("sr-only");
+	});
+
+	it("shows the role line from the shared profile constants", () => {
+		render(<Index />);
+
+		const role = screen.getByText(PROFILE.role);
+
+		expect(role.tagName).toBe("P");
+		expect(role).toHaveClass("profile-role");
 	});
 
 	it("offers the resume action first and contact second", () => {
