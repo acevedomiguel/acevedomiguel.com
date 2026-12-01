@@ -1,45 +1,15 @@
 import Head from "next/head";
-import Image from "next/image";
 import Container from "../components/container";
 import Layout from "../components/layout";
 import AreaExpertise from "../components/area_expertise";
 import ProfileHeading from "../components/profile-heading";
+import ProjectItem from "../components/project_entry";
+import { getFeaturedProject } from "../lib/projects";
 import { PROFILE } from "../lib/profile";
 
-const PROJECTS = [
-	{
-		title: "DashBurn",
-		description:
-			"A read-only terminal dashboard that shows Kimi Code quota and OpenRouter credits side by side.",
-		href: "https://acevedomiguel.github.io/dashburn/",
-		image: "/images/projects/dashburn.png",
-	},
-	{
-		title: "Burn Blocks",
-		description:
-			"Shared read-only Go libraries and a CLI for Kimi Code, OpenRouter and DeepSeek usage, credits and estimated runway.",
-		href: "https://acevedomiguel.github.io/burnblocks/",
-		image: "/images/projects/burnblocks.png",
-	},
-];
-
-const ExternalArrow = () => (
-	<svg
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		strokeWidth={2}
-		strokeLinecap="round"
-		strokeLinejoin="round"
-		aria-hidden="true"
-		className="h-3.5 w-3.5 shrink-0 text-gray-500 transition-colors group-hover:text-sky-900"
-	>
-		<path d="M7 17 17 7" />
-		<path d="M8 7h9v9" />
-	</svg>
-);
-
 export default function Index() {
+	const featuredProject = getFeaturedProject();
+
 	return (
 		<Layout pageType="home">
 			<Head>
@@ -90,50 +60,25 @@ export default function Index() {
 								id="selected-work-heading"
 								className="editorial-ui mb-3.5 text-[16.5px] font-semibold sm:text-lg"
 							>
-								Selected work
+								Working on
 							</h2>
 
-							<ul>
-								{PROJECTS.map((project, index) => (
-									<li
-										key={project.title}
-										className={`py-3.5 first:pt-0 ${
-											index > 0 ? "border-t border-gray-200" : ""
-										}`}
-									>
-										<a
-											href={project.href}
-											target="_blank"
-											rel="noopener noreferrer"
-											className="group flex items-start gap-3.5 sm:gap-4"
-										>
-											<span className="h-[60px] w-24 shrink-0 overflow-hidden rounded-[5px] border border-gray-200 bg-[#0b0e14] sm:h-[75px] sm:w-[120px] sm:rounded-md">
-												<Image
-													src={project.image}
-													alt=""
-													width={120}
-													height={75}
-													className="h-full w-full object-cover object-top"
-												/>
-											</span>
+							{featuredProject && (
+								<ul>
+									<ProjectItem
+										project={featuredProject}
+										variant="featured"
+										className="pb-3.5"
+									/>
+								</ul>
+							)}
 
-											<span className="block min-w-0">
-												<span className="editorial-ui flex items-center gap-1.5 text-[14.5px] font-semibold text-gray-900 transition-colors group-hover:text-sky-900 sm:text-[15px]">
-													{project.title}
-													<ExternalArrow />
-													<span className="sr-only">
-														(opens in a new tab)
-													</span>
-												</span>
-
-												<span className="block text-[14.5px] leading-[1.5] text-gray-600 sm:text-[15px]">
-													{project.description}
-												</span>
-											</span>
-										</a>
-									</li>
-								))}
-							</ul>
+							<a
+								href="/projects"
+								className="editorial-ui mt-3 inline-flex items-center text-[14.5px] font-medium text-gray-900 transition-colors hover:text-sky-900 sm:text-[15px]"
+							>
+								View all projects
+							</a>
 						</section>
 
 						<section

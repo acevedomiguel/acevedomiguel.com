@@ -18,6 +18,12 @@ export default function Sitemap() {
 				"Complete professional resume with work experience, skills, and achievements",
 		},
 		{
+			title: "Projects",
+			url: "/projects",
+			description:
+				"Software and hardware projects, listed newest first",
+		},
+		{
 			title: "Contact",
 			url: "/contact",
 			description:

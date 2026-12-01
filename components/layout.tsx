@@ -4,7 +4,7 @@ import Nav from "./nav";
 
 interface LayoutProps {
 	children: React.ReactNode;
-	pageType?: "home" | "resume" | "contact" | "generic";
+	pageType?: "home" | "resume" | "contact" | "projects" | "generic";
 	/** Overrides default SEO title for Open Graph / Twitter (HTML <title> can still be set in page Head). */
 	title?: string;
 	/** Overrides default meta description for this page (single source: Meta in <head>). */

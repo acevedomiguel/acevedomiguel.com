@@ -34,6 +34,12 @@ module.exports = {
 				lastmod: now,
 			},
 			{
+				loc: "/projects",
+				changefreq: "monthly",
+				priority: 0.8,
+				lastmod: now,
+			},
+			{
 				loc: "/contact",
 				changefreq: "yearly",
 				priority: 0.7,
@@ -52,6 +58,7 @@ module.exports = {
 		const customPriorities = {
 			"/": 1.0,
 			"/resume": 0.9,
+			"/projects": 0.8,
 			"/contact": 0.7,
 			"/sitemap": 0.5,
 		};
@@ -59,6 +66,7 @@ module.exports = {
 		const customChangeFreq = {
 			"/": "monthly",
 			"/resume": "monthly",
+			"/projects": "monthly",
 			"/contact": "yearly",
 			"/sitemap": "yearly",
 		};

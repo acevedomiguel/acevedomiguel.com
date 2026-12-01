@@ -5,7 +5,7 @@ import ThemeToggle from "./theme-toggle";
 
 const NAV_LINKS = [
 	{ href: "/resume", label: "Resume" },
-	{ href: "/#selected-work", label: "Projects" },
+	{ href: "/projects", label: "Projects" },
 	{ href: "/contact", label: "Contact" },
 ] as const;
 
@@ -13,8 +13,8 @@ const NAV_LINKS = [
 const normalize = (path: string) => (path.length > 1 ? path.replace(/\/+$/, "") : path);
 
 /**
- * True when `href` points at the page currently rendered. Hash links such as
- * "/#selected-work" and the home link never count as the current page here.
+ * True when `href` points at the page currently rendered. Hash links and the
+ * home link never count as the current page here.
  */
 const isCurrentPage = (href: string, pathname: string) => {
 	const [path] = href.split("#");
