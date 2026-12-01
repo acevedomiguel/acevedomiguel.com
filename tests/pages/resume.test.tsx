@@ -52,6 +52,14 @@ describe("Resume page", () => {
 		expect(row?.previousElementSibling).toBeNull();
 	});
 
+	it("starts the page with the same top spacing as the other content pages", () => {
+		const { container } = render(<Index resume={resume} />);
+
+		// No standalone download row above the name, so the page container owns
+		// the gap under the top bar (home and projects use py-10).
+		expect(container.querySelector("main")).toHaveClass("pt-10");
+	});
+
 	it("renders every role from the resume data", () => {
 		render(<Index resume={resume} />);
 

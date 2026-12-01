@@ -18,7 +18,7 @@ export default function Index({ resume }: ResumePageProps) {
 				</title>
 			</Head>
 			<Container>
-				<main id="main-content" className="pt-4">
+				<main id="main-content" className="pt-10">
 					<article>
 						<Resume data={resume} />
 					</article>
