@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import posthog from "posthog-js";
+import { ThemeProvider } from "next-themes";
 import "../styles/index.css";
 import ErrorBoundary from "../components/ErrorBoundary";
 import { initWebVitals } from "../lib/web-vitals";
@@ -42,8 +43,15 @@ export default function MyApp({ Component, pageProps }) {
 	}, []);
 
 	return (
-		<ErrorBoundary>
-			<Component {...pageProps} />
-		</ErrorBoundary>
+		<ThemeProvider
+			attribute="class"
+			defaultTheme="system"
+			enableSystem
+			disableTransitionOnChange
+		>
+			<ErrorBoundary>
+				<Component {...pageProps} />
+			</ErrorBoundary>
+		</ThemeProvider>
 	);
 }

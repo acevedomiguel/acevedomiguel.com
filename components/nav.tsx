@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import ThemeToggle from "./theme-toggle";
 
 const NAV_LINKS = [
 	{ href: "/resume", label: "Resume" },
@@ -31,7 +32,7 @@ export default function Nav() {
 	const onHome = normalize(pathname) === "/";
 
 	return (
-		<header className="bg-white border-b border-gray-200">
+		<header className="bg-surface border-b border-gray-200">
 			<div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4 sm:h-[62px] sm:gap-4 sm:px-6">
 				<Link
 					href="/"
@@ -40,39 +41,45 @@ export default function Nav() {
 					aria-label="Acevedo Miguel Angel — home"
 					aria-current={onHome ? "page" : undefined}
 				>
+					{/* The signature is a black monochrome SVG (fill:#000000), so it
+					    simply inverts on dark surfaces. Revisit if it gains colour. */}
 					<Image
 						src="/signature.svg"
 						alt=""
 						width={152}
 						height={25}
 						priority
-						className="h-auto w-[132px] sm:w-[152px]"
+						className="h-auto w-[132px] sm:w-[152px] dark:invert"
 					/>
 				</Link>
 
-				<nav
-					aria-label="Primary"
-					className="-mr-2 flex items-center gap-1 sm:-mr-3 sm:gap-2"
-				>
-					{NAV_LINKS.map(({ href, label }) => {
-						const current = isCurrentPage(href, pathname);
+				<div className="-mr-2 flex items-center gap-1 sm:-mr-3 sm:gap-2">
+					<nav
+						aria-label="Primary"
+						className="flex items-center gap-1 sm:gap-2"
+					>
+						{NAV_LINKS.map(({ href, label }) => {
+							const current = isCurrentPage(href, pathname);
 
-						return (
-							<Link
-								key={href}
-								href={href}
-								aria-current={current ? "page" : undefined}
-								className={`inline-flex min-h-11 items-center rounded-sm px-2 text-[12.5px] transition-colors sm:px-3 sm:text-[13.5px] ${
-									current
-										? "font-medium text-gray-900"
-										: "text-gray-700 hover:text-gray-900"
-								}`}
-							>
-								{label}
-							</Link>
-						);
-					})}
-				</nav>
+							return (
+								<Link
+									key={href}
+									href={href}
+									aria-current={current ? "page" : undefined}
+									className={`inline-flex min-h-11 items-center rounded-sm px-2 text-[12.5px] transition-colors sm:px-3 sm:text-[13.5px] ${
+										current
+											? "font-medium text-gray-900"
+											: "text-gray-700 hover:text-gray-900"
+									}`}
+								>
+									{label}
+								</Link>
+							);
+						})}
+					</nav>
+
+					<ThemeToggle />
+				</div>
 			</div>
 		</header>
 	);

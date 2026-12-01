@@ -184,7 +184,7 @@ export default function Index() {
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <a
                     href="/resume"
-                    className="editorial-button-primary bg-sky-900 hover:bg-sky-700 text-white text-sm py-3 px-6 rounded-full transition-colors text-center editorial-ui"
+                    className="editorial-button-primary text-sm py-3 px-6 rounded-full transition-colors text-center editorial-ui"
                     title="View my complete professional resume"
                   >
                     View Online Resume
@@ -199,7 +199,7 @@ export default function Index() {
                       }
                       portfolioLogger.resumeDownloadRequested("contact");
                     }}
-                    className="inline-flex items-center justify-center space-x-2 bg-white hover:bg-gray-50 text-sky-900 border border-sky-900 text-sm py-3 px-6 rounded-full transition-colors editorial-ui"
+                    className="editorial-button-secondary inline-flex items-center justify-center space-x-2 text-sm py-3 px-6 rounded-full transition-colors editorial-ui"
                     title="Download PDF resume"
                   >
                     <FaDownload className="w-4 h-4 shrink-0" aria-hidden="true" />

@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Dark mode is driven by a `.dark` class on <html> (set by next-themes), not by
+   the OS media query, so the in-page toggle can override the OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-family-sans: "Inter var", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   
@@ -22,15 +26,119 @@
   
   --shadow-sm: 0 5px 10px rgba(0, 0, 0, 0.12);
   --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+  /* Semantic tokens. These carry the light values; `.dark` (below) swaps them.
+     Prefer these over raw `white`/`sky-900` so a component keeps one class set
+     and still themes correctly. */
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f9fafb;
+  --color-accent: #0c4a6e;
+  --color-accent-hover: #0369a1;
+  --color-accent-fg: #ffffff;
+  --color-focus: #0c4a6e;
+  --color-link: #1e3a8a;
+  --color-link-hover: #1d4ed8;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------------
+   Dark theme
+   next-themes puts `.dark` on <html>. Redefining the full neutral and sky ramps
+   here flips every `text-gray-*` / `border-gray-*` / `bg-gray-*` / `*-sky-*`
+   utility at once, because Tailwind v4 compiles those to `var(--color-*)` — no
+   per-component `dark:` overrides needed. Redefine the WHOLE ramp, not just the
+   stops in use today, so a new `bg-sky-100` cannot silently fall through to a
+   near-white light value on a dark surface.
+   `.theme-light` mirrors this block to re-pin the light ramp for a subtree that
+   must stay light regardless of the visitor's choice — currently /resume/print,
+   so the generated PDF never depends on the selected theme.
+--------------------------------------------------------------------------- */
+.dark {
+  color-scheme: dark;
+
+  --color-canvas: #0b0e14;
+  --color-surface: #131820;
+  --color-surface-muted: #1a2029;
+  --color-accent: #7dd3fc;
+  --color-accent-hover: #bae6fd;
+  --color-accent-fg: #0b0e14;
+  --color-focus: #7dd3fc;
+  --color-link: #8ab4f8;
+  --color-link-hover: #a9c7fb;
+
+  --color-gray-50: #161b23;
+  --color-gray-100: #1c222b;
+  --color-gray-200: #262d37;
+  --color-gray-300: #3a424e;
+  --color-gray-400: #6b7482;
+  --color-gray-500: #8f99a8;
+  --color-gray-600: #aab3c0;
+  --color-gray-700: #cbd2dc;
+  --color-gray-800: #e5e7eb;
+  --color-gray-900: #f3f4f6;
+  --color-gray-950: #ffffff;
+
+  --color-sky-50: #0c1a26;
+  --color-sky-100: #10222f;
+  --color-sky-200: #16324a;
+  --color-sky-300: #7dd3fc;
+  --color-sky-400: #56c2f5;
+  --color-sky-500: #38bdf8;
+  --color-sky-600: #7dd3fc;
+  --color-sky-700: #38bdf8;
+  --color-sky-800: #bae6fd;
+  --color-sky-900: #7dd3fc;
+  --color-sky-950: #e0f2fe;
+}
+
+.theme-light {
+  color-scheme: light;
+
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f9fafb;
+  --color-accent: #0c4a6e;
+  --color-accent-hover: #0369a1;
+  --color-accent-fg: #ffffff;
+  --color-focus: #0c4a6e;
+  --color-link: #1e3a8a;
+  --color-link-hover: #1d4ed8;
+
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #e0f2fe;
+  --color-sky-200: #bae6fd;
+  --color-sky-300: #7dd3fc;
+  --color-sky-400: #38bdf8;
+  --color-sky-500: #0ea5e9;
+  --color-sky-600: #0284c7;
+  --color-sky-700: #0369a1;
+  --color-sky-800: #075985;
+  --color-sky-900: #0c4a6e;
+  --color-sky-950: #082f49;
 }
 
 body {
-	/* background: linear-gradient(to right, rgb(199, 210, 254), rgb(254, 202, 202), rgb(254, 249, 195)); */
-	background-color: white;
+	background-color: var(--color-canvas);
 	font-family:
 		Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro,
 		sans-serif;
-	color: #111827;
+	color: var(--color-gray-900);
 }
 
 /* ---------------------------------------------------------------------------
@@ -56,7 +164,7 @@ body {
 .editorial-page,
 .resume-page {
 	font-family: var(--editorial-serif);
-	color: #1f2937;
+	color: var(--color-gray-800);
 }
 
 /* Interface face: headings, the profile role line and any explicit UI text. */
@@ -89,18 +197,18 @@ body {
 
 .editorial-page a,
 .resume-page a {
-	color: #1e3a8a;
+	color: var(--color-link);
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.16em;
 }
 
 .editorial-page a:hover,
 .resume-page a:hover {
-	color: #1d4ed8;
+	color: var(--color-link-hover);
 }
 
 .resume-page .resume-section {
-	border-top: 1px solid #e5e7eb;
+	border-top: 1px solid var(--color-gray-200);
 	padding-top: 1.9rem;
 	margin-top: 1.9rem;
 }
@@ -110,34 +218,48 @@ body {
 	font-weight: 600;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
-	color: #6b7280;
+	color: var(--color-gray-500);
 }
 
 .resume-page .resume-meta {
 	font-size: 0.85rem;
-	color: #6b7280;
+	color: var(--color-gray-500);
 }
 
+/* Shared call-to-action buttons. Background and text both come from the accent
+   tokens so one class set covers light and dark — no `bg-sky-900 text-white`
+   utilities in the markup, which would fight the dark palette. */
 .editorial-page a.editorial-button-primary,
-.editorial-page a.editorial-button-primary:hover {
-	color: #ffffff;
+.editorial-page a.editorial-button-primary:hover,
+.resume-page a.editorial-button-primary,
+.resume-page a.editorial-button-primary:hover {
+	background-color: var(--color-accent);
+	color: var(--color-accent-fg);
 }
 
-.editorial-page a.bg-sky-900,
-.editorial-page a.bg-sky-900:hover,
-.editorial-page a.bg-sky-700,
-.editorial-page a.bg-sky-700:hover,
-.resume-page a.bg-sky-900,
-.resume-page a.bg-sky-900:hover,
-.resume-page a.bg-sky-700,
-.resume-page a.bg-sky-700:hover {
-	color: #ffffff;
+.editorial-page a.editorial-button-primary:hover,
+.resume-page a.editorial-button-primary:hover {
+	background-color: var(--color-accent-hover);
+}
+
+.editorial-page a.editorial-button-secondary,
+.editorial-page a.editorial-button-secondary:hover,
+.resume-page a.editorial-button-secondary,
+.resume-page a.editorial-button-secondary:hover {
+	background-color: transparent;
+	color: var(--color-accent);
+	border: 1px solid var(--color-accent);
+}
+
+.editorial-page a.editorial-button-secondary:hover,
+.resume-page a.editorial-button-secondary:hover {
+	background-color: var(--color-surface-muted);
 }
 
 .editorial-card {
-	border: 1px solid #e5e7eb;
+	border: 1px solid var(--color-gray-200);
 	border-radius: 9999px;
-	background: #fff;
+	background: var(--color-surface);
 }
 
 .contact-info-heading {
@@ -146,24 +268,24 @@ body {
 	font-weight: 600;
 	letter-spacing: 0.01em;
 	line-height: 1.3;
-	color: #111827;
+	color: var(--color-gray-900);
 }
 
 .contact-info-grid {
 	font-family: var(--editorial-ui);
 	font-size: 0.85rem;
 	line-height: 1.45;
-	color: #6b7280;
+	color: var(--color-gray-500);
 	letter-spacing: 0.01em;
 }
 
 .contact-info-grid a {
-	color: #374151;
+	color: var(--color-gray-700);
 	text-decoration: none;
 }
 
 .contact-info-grid a:hover {
-	color: #111827;
+	color: var(--color-gray-900);
 	text-decoration: underline;
 }
 
@@ -174,9 +296,17 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-	outline: 2px solid #0c4a6e; /* sky-900 */
+	outline: 2px solid var(--color-focus);
 	outline-offset: 2px;
-	border-radius: 2px;
+}
+
+/* The PDF is generated with `page.pdf()` (print media). Pin the page canvas to
+   white so a dark preference can never paint bands in the margins, on top of the
+   `.theme-light` subtree reset. */
+@media print {
+	body {
+		background-color: #ffffff;
+	}
 }
 
 .react-icons {

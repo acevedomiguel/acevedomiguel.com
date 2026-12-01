@@ -18,8 +18,8 @@ export const Button = (props: ButtonProps) => {
 	const baseClasses = "transition-colors duration-150 focus:shadow-outline";
 	
 	const variantClasses = {
-		icon: "w-12 h-12 mr-2 pt-3 items-center justify-center text-center text-gray-700 bg-white rounded-full hover:bg-gray-200",
-		link: "flex items-center justify-center w-full px-6 py-4 text-gray-700 bg-white rounded-full border border-gray-200 shadow-sm hover:bg-gray-50 hover:shadow-md hover:border-gray-300 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-700"
+		icon: "w-12 h-12 mr-2 pt-3 items-center justify-center text-center text-gray-700 bg-surface rounded-full hover:bg-gray-200",
+		link: "flex items-center justify-center w-full px-6 py-4 text-gray-700 bg-surface rounded-full border border-gray-200 shadow-sm hover:bg-gray-50 hover:shadow-md hover:border-gray-300"
 	};
 	
 	const combinedClasses = `${baseClasses} ${variantClasses[variant]} ${className}`.trim();
