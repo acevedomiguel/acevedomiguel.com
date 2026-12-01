@@ -1,0 +1,24 @@
+components/resume/PersonalInfo.test.tsx
+  s_754b8d9dd8c257::t_dcd8f76192e33c 77-78
+  s_754b8d9dd8c257::t_101b5249e57200 113
+components/resume/PersonalInfo.tsx
+  s_754b8d9dd8c257::t_5445e147a5e592 67-77
+tests/pages/resume.test.tsx
+  s_754b8d9dd8c257::t_5a70f4eeb96429 63-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "95132cd08720fc36eeab65eceb1243105a0022c2",
+  "prompts": {},
+  "sessions": {
+    "s_754b8d9dd8c257": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dce8226e3ffedHEH7VrBWoB3TL",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
