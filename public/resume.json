@@ -274,28 +274,15 @@
       ]
     },
     {
-      "name": "Cloud",
+      "name": "Cloud & DevOps",
       "level": "",
       "keywords": [
-        "AWS Lambda",
-        "AWS EKS",
-        "AWS CDK",
-        "AWS ECS",
-        "AWS Step Functions",
+        "AWS (Lambda, EKS, ECS, CDK, Step Functions)",
         "Kubernetes",
         "Docker",
-        "Docker Compose",
-        "GitHub Actions",
-        "Jenkins",
-        "AWS OpenSearch",
-        "AWS Amplify",
-        "AWS AppSync",
-        "Grafana",
-        "Loki",
-        "Bitbucket",
-        "Bitbucket Pipelines",
-        "AWS CodeCommit",
-        "AWS CodeBuild"
+        "Terraform",
+        "CI/CD (GitHub Actions, GitLab CI, Jenkins)",
+        "Observability (Grafana, Loki, Elasticsearch, Kibana)"
       ]
     },
     {
