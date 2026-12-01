@@ -1,0 +1,19 @@
+components/area_expertise.tsx
+  s_f7bcc1a5f5ac6d::t_fae8c7919c467d 11,13,16,24,27,35,38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2fd6178716b5443561f90f46bb85b9c6b6fd9c75",
+  "prompts": {},
+  "sessions": {
+    "s_f7bcc1a5f5ac6d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcf8a788fffek1WN0XsGP71jJo",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
