@@ -132,7 +132,7 @@ describe("PersonalInfo Component", () => {
 
 		// Check links are properly structured
 		const links = screen.getAllByRole("link");
-		expect(links.length).toBe(4); // Email, phone, website, and LinkedIn links
+		expect(links.length).toBe(5); // Email, phone, website, LinkedIn and the download link
 	});
 
 	it("applies homepage-consistent spacing patterns", () => {

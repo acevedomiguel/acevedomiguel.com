@@ -39,6 +39,19 @@ describe("Resume page", () => {
 		expect(screen.queryByRole("link", { name: "PDF" })).not.toBeInTheDocument();
 	});
 
+	it("places the download link on the name's row, right-aligned, with nothing above it", () => {
+		render(<Index resume={resume} />);
+
+		const heading = screen.getByRole("heading", { level: 1 });
+		const link = screen.getByRole("link", { name: "Download PDF" });
+		const row = heading.parentElement;
+
+		expect(row).toBe(link.parentElement);
+		expect(row).toHaveClass("justify-between");
+		// The link is no longer in a standalone header row above the name.
+		expect(row?.previousElementSibling).toBeNull();
+	});
+
 	it("renders every role from the resume data", () => {
 		render(<Index resume={resume} />);
 
