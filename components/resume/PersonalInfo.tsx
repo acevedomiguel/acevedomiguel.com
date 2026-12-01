@@ -3,6 +3,7 @@ import type React from "react";
 import { CgWebsite } from "react-icons/cg";
 import { FaEnvelope, FaLinkedin, FaMapMarkerAlt, FaPhone } from "react-icons/fa";
 import ProfileHeading from "../profile-heading";
+import DownloadLink from "./DownloadLink";
 import type { ResumeData } from "../../types/resumedata";
 
 interface PersonalInfoProps {
@@ -22,8 +23,12 @@ interface PersonalInfoProps {
 const PersonalInfo: React.FC<PersonalInfoProps> = ({ basics }) => {
 	return (
 		<div className="mb-8">
-			{/* Name and role, shared with the homepage */}
-			<ProfileHeading name={basics.name} role={basics.label} />
+			{/* Name and role, shared with the homepage; download link sits beside the name */}
+			<ProfileHeading
+				name={basics.name}
+				role={basics.label}
+				action={<DownloadLink />}
+			/>
 
 			{/* Professional Summary */}
 			<p className="mb-6">{basics.summary}</p>
@@ -59,12 +64,17 @@ const PersonalInfo: React.FC<PersonalInfoProps> = ({ basics }) => {
 					)}
 
 					{/* Location */}
-					{basics.location?.region && (
-						<div className="flex items-center">
-							<FaMapMarkerAlt className="inline mr-2 text-gray-600" />
-							<span>{basics.location.region}</span>
-						</div>
-					)}
+					{basics.location &&
+						(basics.location.city || basics.location.region) && (
+							<div className="flex items-center">
+								<FaMapMarkerAlt className="inline mr-2 text-gray-600" aria-hidden="true" />
+								<span>
+									{[basics.location.city, basics.location.region]
+										.filter(Boolean)
+										.join(", ")}
+								</span>
+							</div>
+						)}
 
 					{/* Website */}
 					{basics.url && (

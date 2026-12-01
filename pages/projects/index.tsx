@@ -1,6 +1,7 @@
 import Head from "next/head";
 import Container from "../../components/container";
 import Layout from "../../components/layout";
+import PageTitle from "../../components/page-title";
 import ProjectItem from "../../components/project_entry";
 import { sortProjectsNewestFirst } from "../../lib/projects";
 
@@ -20,10 +21,8 @@ export default function Projects() {
 				<main id="main-content">
 					<article className="editorial-page mx-auto max-w-3xl px-4 py-10 sm:px-6">
 						<header className="mb-8">
-							<h1 className="editorial-ui text-3xl font-semibold text-gray-900 sm:text-4xl">
-								Projects
-							</h1>
-							<p className="mt-3 text-gray-600">
+							<PageTitle className="mb-3">Projects</PageTitle>
+							<p className="text-gray-600">
 								Software and hardware I have built, newest first.
 							</p>
 						</header>

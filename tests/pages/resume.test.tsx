@@ -39,6 +39,33 @@ describe("Resume page", () => {
 		expect(screen.queryByRole("link", { name: "PDF" })).not.toBeInTheDocument();
 	});
 
+	it("places the download link on the name's row, right-aligned, with nothing above it", () => {
+		render(<Index resume={resume} />);
+
+		const heading = screen.getByRole("heading", { level: 1 });
+		const link = screen.getByRole("link", { name: "Download PDF" });
+		const row = heading.parentElement;
+
+		expect(row).toBe(link.parentElement);
+		expect(row).toHaveClass("justify-between");
+		// The link is no longer in a standalone header row above the name.
+		expect(row?.previousElementSibling).toBeNull();
+	});
+
+	it("starts the page with the same top spacing as the other content pages", () => {
+		const { container } = render(<Index resume={resume} />);
+
+		// No standalone download row above the name, so the page container owns
+		// the gap under the top bar (home and projects use py-10).
+		expect(container.querySelector("main")).toHaveClass("pt-10");
+	});
+
+	it("shows the full address, city and region, like the contact page", () => {
+		render(<Index resume={resume} />);
+
+		expect(screen.getByText("Kowloon, Hong Kong")).toBeInTheDocument();
+	});
+
 	it("renders every role from the resume data", () => {
 		render(<Index resume={resume} />);
 

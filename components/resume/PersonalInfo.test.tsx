@@ -74,8 +74,8 @@ describe("PersonalInfo Component", () => {
 		// Check email
 		expect(screen.getByText("john.doe@example.com")).toBeInTheDocument();
 
-		// Check location (shows region)
-		expect(screen.getByText("CA")).toBeInTheDocument();
+		// Check location (shows city and region, like the contact page)
+		expect(screen.getByText("San Francisco, CA")).toBeInTheDocument();
 
 		// Check phone
 		expect(screen.getByText("+1 (555) 123-4567")).toBeInTheDocument();
@@ -110,7 +110,7 @@ describe("PersonalInfo Component", () => {
 
 		// Should still render other contact information
 		expect(screen.getByText("john.doe@example.com")).toBeInTheDocument();
-		expect(screen.getByText("CA")).toBeInTheDocument();
+		expect(screen.getByText("San Francisco, CA")).toBeInTheDocument();
 
 		// LinkedIn should not be present
 		expect(
@@ -132,7 +132,7 @@ describe("PersonalInfo Component", () => {
 
 		// Check links are properly structured
 		const links = screen.getAllByRole("link");
-		expect(links.length).toBe(4); // Email, phone, website, and LinkedIn links
+		expect(links.length).toBe(5); // Email, phone, website, LinkedIn and the download link
 	});
 
 	it("applies homepage-consistent spacing patterns", () => {
