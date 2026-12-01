@@ -44,6 +44,31 @@ describe("ProfileHeading", () => {
 		);
 	});
 
+	it("renders a supplied action on the same row as the name, aligned right", () => {
+		render(
+			<ProfileHeading
+				name="Jane Doe"
+				role="Engineer"
+				action={<a href="/resume.pdf">Download PDF</a>}
+			/>,
+		);
+
+		const heading = screen.getByRole("heading", { level: 1 });
+		const action = screen.getByRole("link", { name: "Download PDF" });
+		const row = heading.parentElement;
+
+		expect(row).toBe(action.parentElement);
+		expect(row).toHaveClass("flex", "items-start", "justify-between");
+	});
+
+	it("renders no wrapper row when there is no action", () => {
+		render(<ProfileHeading name="Jane Doe" role="Engineer" />);
+
+		const heading = screen.getByRole("heading", { level: 1 });
+
+		expect(heading.parentElement).not.toHaveClass("justify-between");
+	});
+
 	/**
 	 * The homepage has no data source of its own, so PROFILE duplicates the resume
 	 * JSON by hand. This is the guard that keeps the two from drifting again —
