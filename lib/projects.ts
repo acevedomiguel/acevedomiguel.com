@@ -34,6 +34,17 @@ export const PROJECTS: Project[] = [
 		type: "Software",
 	},
 	{
+		id: "cuota",
+		title: "Cuota",
+		description:
+			"A self-hosted app for two people that splits shared expenses in proportion to their incomes.",
+		href: "https://acevedomiguel.github.io/cuota-core/",
+		image: "/images/projects/cuota.png",
+		date: "2026-11-26",
+		type: "Software",
+		featured: true,
+	},
+	{
 		id: "dashburn",
 		title: "DashBurn",
 		description:
@@ -42,7 +53,6 @@ export const PROJECTS: Project[] = [
 		image: "/images/projects/dashburn.png",
 		date: "2026-11-24",
 		type: "Software",
-		featured: true,
 	},
 ];
 
