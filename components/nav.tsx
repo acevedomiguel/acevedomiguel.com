@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import ThemeToggle from "./theme-toggle";
+import { PROFILE } from "../lib/profile";
 
 const NAV_LINKS = [
 	{ href: "/resume", label: "Resume" },
@@ -45,7 +46,7 @@ export default function Nav() {
 					    simply inverts on dark surfaces. Revisit if it gains colour. */}
 					<Image
 						src="/signature.svg"
-						alt=""
+						alt={PROFILE.name}
 						width={152}
 						height={25}
 						priority
