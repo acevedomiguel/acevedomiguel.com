@@ -78,6 +78,19 @@ describe("Projects page", () => {
 		}
 	});
 
+	it("keeps the screenshot alt out of the link's accessible name", () => {
+		render(<Projects />);
+
+		for (const project of sortProjectsNewestFirst()) {
+			const link = screen.getByRole("link", {
+				name: new RegExp(project.title),
+			});
+
+			expect(link).toHaveAccessibleName(new RegExp(project.title));
+			expect(link).not.toHaveAccessibleName(/screenshot/);
+		}
+	});
+
 	it("links every project to its public page in a new tab", () => {
 		render(<Projects />);
 
