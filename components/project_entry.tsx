@@ -54,7 +54,7 @@ export default function ProjectItem({
 				>
 					<Image
 						src={project.image}
-						alt=""
+						alt={`${project.title} screenshot`}
 						width={featured ? 168 : 120}
 						height={featured ? 105 : 75}
 						className="h-full w-full object-cover object-top"
