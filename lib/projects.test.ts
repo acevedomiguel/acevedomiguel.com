@@ -33,6 +33,7 @@ describe("sortProjectsNewestFirst", () => {
 	it("orders the seeded projects newest first", () => {
 		expect(sortProjectsNewestFirst().map((project) => project.title)).toEqual([
 			"Burn Blocks",
+			"Cuota",
 			"DashBurn",
 		]);
 	});
@@ -62,7 +63,7 @@ describe("sortProjectsNewestFirst", () => {
 
 describe("getFeaturedProject", () => {
 	it("returns the featured project", () => {
-		expect(getFeaturedProject()?.title).toBe("DashBurn");
+		expect(getFeaturedProject()?.title).toBe("Cuota");
 	});
 
 	it("returns undefined when nothing is featured", () => {

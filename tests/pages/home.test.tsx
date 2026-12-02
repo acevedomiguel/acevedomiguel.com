@@ -58,20 +58,25 @@ describe("Homepage", () => {
 		const section = screen.getByRole("region", { name: "Working on" });
 		const links = within(section)
 			.getAllByRole("link")
-			.filter((link) => link.textContent?.includes("DashBurn") || link.textContent?.includes("Burn Blocks"));
+			.filter(
+				(link) =>
+					link.textContent?.includes("Cuota") ||
+					link.textContent?.includes("DashBurn") ||
+					link.textContent?.includes("Burn Blocks"),
+			);
 
 		expect(links).toHaveLength(1);
 	});
 
-	it("features DashBurn, linking to its public page", () => {
+	it("features Cuota, linking to its public page", () => {
 		render(<Index />);
 
 		const section = screen.getByRole("region", { name: "Working on" });
-		const link = within(section).getByRole("link", { name: /DashBurn/ });
+		const link = within(section).getByRole("link", { name: /Cuota/ });
 
 		expect(link).toHaveAttribute(
 			"href",
-			"https://acevedomiguel.github.io/dashburn/",
+			"https://acevedomiguel.github.io/cuota-core/",
 		);
 	});
 
@@ -89,7 +94,7 @@ describe("Homepage", () => {
 		render(<Index />);
 
 		const section = screen.getByRole("region", { name: "Working on" });
-		const link = within(section).getByRole("link", { name: /DashBurn/ });
+		const link = within(section).getByRole("link", { name: /Cuota/ });
 
 		expect(link).toHaveAttribute("target", "_blank");
 		expect(link.getAttribute("rel")).toContain("noopener");
@@ -98,7 +103,7 @@ describe("Homepage", () => {
 	it("gives the featured project screenshot descriptive alt text", () => {
 		render(<Index />);
 
-		expect(screen.getByAltText("DashBurn screenshot")).toBeInTheDocument();
+		expect(screen.getByAltText("Cuota screenshot")).toBeInTheDocument();
 	});
 
 	it("carries a one-line description for the featured project", () => {
@@ -110,7 +115,7 @@ describe("Homepage", () => {
 
 		expect(
 			section.getByText(
-				"A read-only terminal dashboard that shows Kimi Code quota and OpenRouter credits side by side.",
+				"A self-hosted app for two people that splits shared expenses in proportion to their incomes.",
 			),
 		).toBeInTheDocument();
 	});

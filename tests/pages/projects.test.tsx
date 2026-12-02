@@ -50,7 +50,8 @@ describe("Projects page", () => {
 		const titles = rows().map((row) => row.textContent ?? "");
 
 		expect(titles[0]).toContain("Burn Blocks");
-		expect(titles[1]).toContain("DashBurn");
+		expect(titles[1]).toContain("Cuota");
+		expect(titles[2]).toContain("DashBurn");
 	});
 
 	it("shows a visible type label and date on every project row", () => {
