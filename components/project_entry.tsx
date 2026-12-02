@@ -55,6 +55,7 @@ export default function ProjectItem({
 					<Image
 						src={project.image}
 						alt={`${project.title} screenshot`}
+						aria-hidden="true"
 						width={featured ? 168 : 120}
 						height={featured ? 105 : 75}
 						className="h-full w-full object-cover object-top"
