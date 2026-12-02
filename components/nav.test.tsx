@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import Nav from "./nav";
+import { PROFILE } from "../lib/profile";
 
 const mockPathname = jest.fn((): string => "/");
 
@@ -54,6 +55,12 @@ describe("Nav", () => {
 		expect(
 			screen.getByRole("link", { name: "Acevedo Miguel Angel — home" }),
 		).toHaveAttribute("href", "/");
+	});
+
+	it("gives the signature image descriptive alt text", () => {
+		render(<Nav />);
+
+		expect(screen.getByAltText(PROFILE.name)).toBeInTheDocument();
 	});
 
 	it("keeps the signature ahead of the navigation in the DOM, matching the visual order", () => {

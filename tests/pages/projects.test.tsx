@@ -68,6 +68,16 @@ describe("Projects page", () => {
 		}
 	});
 
+	it("gives every project screenshot descriptive alt text", () => {
+		render(<Projects />);
+
+		for (const project of sortProjectsNewestFirst()) {
+			expect(
+				screen.getByAltText(`${project.title} screenshot`),
+			).toBeInTheDocument();
+		}
+	});
+
 	it("links every project to its public page in a new tab", () => {
 		render(<Projects />);
 

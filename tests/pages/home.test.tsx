@@ -95,6 +95,12 @@ describe("Homepage", () => {
 		expect(link.getAttribute("rel")).toContain("noopener");
 	});
 
+	it("gives the featured project screenshot descriptive alt text", () => {
+		render(<Index />);
+
+		expect(screen.getByAltText("DashBurn screenshot")).toBeInTheDocument();
+	});
+
 	it("carries a one-line description for the featured project", () => {
 		render(<Index />);
 
