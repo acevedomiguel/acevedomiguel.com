@@ -49,6 +49,12 @@
 		"deepmerge": "4.1.2",
 		"zod": "4.6.7",
 		"glob": "14.0.7",
-		"minimatch": "11.0.4"
+		"minimatch": "11.0.11",
+		"webpack-bundle-analyzer": {
+			"ws": "7.5.14"
+		},
+		"jsdom": {
+			"ws": "8.23.1"
+		}
 	}
 }
