@@ -1,0 +1,21 @@
+package.json
+  s_59abf087d69437::t_01adf15b74255b 52-58
+package-lock.json
+  s_59abf087d69437::t_987d540299335e 1501-1503,8893-8895,8899,11254-11256,11474-11476
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d1473a0e7d7995cb6df8e9f67d102ff0570b898e",
+  "prompts": {},
+  "sessions": {
+    "s_59abf087d69437": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dacb6036affe3H2b5uv03GKCKe",
+        "model": "deepseek/deepseek-v4.1-flash"
+      },
+      "human_author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
