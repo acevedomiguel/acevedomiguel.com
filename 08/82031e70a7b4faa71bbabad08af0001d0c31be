@@ -1,0 +1,28 @@
+components/meta.test.tsx
+  h_e179a2b614d4a3 1-87
+components/meta.tsx
+  h_e179a2b614d4a3 3
+lib/seo/SEOManager.test.ts
+  h_e179a2b614d4a3 1-22,36-38,55-57,119-329,346-389
+lib/seo/SchemaValidator.test.ts
+  h_e179a2b614d4a3 1-174
+lib/seo/StructuredDataGenerator.test.ts
+  h_e179a2b614d4a3 1-241
+lib/web-vitals.test.ts
+  h_e179a2b614d4a3 1-119
+tests/pages/404.test.tsx
+  h_e179a2b614d4a3 1-47
+tests/pages/sitemap.test.tsx
+  h_e179a2b614d4a3 27-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0882031e70a7b4faa71bbabad08af0001d0c31be",
+  "prompts": {},
+  "humans": {
+    "h_e179a2b614d4a3": {
+      "author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
