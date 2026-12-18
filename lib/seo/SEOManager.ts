@@ -5,6 +5,7 @@ import { MetaTagGeneratorImpl } from "./MetaTagGenerator";
 import { SchemaValidator } from "./SchemaValidator";
 import { StructuredDataGenerator } from "./StructuredDataGenerator";
 import { TechnicalSEO } from "./TechnicalSEO";
+import { sortProjectsNewestFirst } from "../projects";
 import type {
 	BreadcrumbItem,
 	MetaTag,
@@ -92,17 +93,15 @@ export class SEOManager {
 		const basicMeta = this.metaTagGenerator.generateBasicMeta({
 			title: props.title || config.title,
 			description: props.description || config.description,
-			keywords: config.keywords,
 			author: seoConfig.site.author.name,
-			language: "en",
-			locale: "en_US",
+			noIndex: props.noIndex,
 		});
 
 		const openGraphMeta = this.metaTagGenerator.generateOpenGraphMeta({
 			title: props.title || config.title,
 			description: props.description || config.description,
 			url: props.canonicalUrl || `${this.baseUrl}/${props.pageType}`,
-			type: props.pageType === "home" ? "website" : "profile",
+			type: props.pageType === "resume" ? "profile" : "website",
 			siteName: seoConfig.site.name,
 			image: seoConfig.defaults.openGraph.image,
 		});
@@ -127,16 +126,22 @@ export class SEOManager {
 	 * Generate structured data for a page
 	 */
 	generateStructuredData(props: SEOManagerProps): string {
+		if (props.noIndex) {
+			return "";
+		}
+
+		const pageConfig = seoConfig.pages[props.pageType] || seoConfig.pages.home;
+		const title = props.title || pageConfig.title;
+		const description = props.description || pageConfig.description;
 		const schemas: any[] = [];
 
-		// Always include Person schema
-		const personSchema = this.structuredDataGenerator.generatePersonSchema(
-			seoConfig.site.author,
-		);
-		schemas.push(personSchema);
-
-		// Add page-specific schemas
+		// Add explicit page-specific schemas when passed
 		if (props.structuredData) {
+			const personSchema = this.structuredDataGenerator.generatePersonSchema(
+				seoConfig.site.author,
+			);
+			schemas.push(personSchema);
+
 			if (props.structuredData.workExperience) {
 				const workSchemas =
 					this.structuredDataGenerator.generateWorkExperienceSchema(
@@ -168,6 +173,49 @@ export class SEOManager {
 					);
 				schemas.push(breadcrumbSchema);
 			}
+		} else if (props.pageType === "resume") {
+			schemas.push(
+				this.structuredDataGenerator.generateProfilePageSchema({
+					url: props.canonicalUrl || `${this.baseUrl}/resume/`,
+					name: title,
+					description,
+					person: seoConfig.site.author,
+				}),
+			);
+		} else if (props.pageType === "contact") {
+			schemas.push(
+				this.structuredDataGenerator.generateContactPageSchema({
+					url: props.canonicalUrl || `${this.baseUrl}/contact/`,
+					name: title,
+					description,
+					person: seoConfig.site.author,
+					contactPoint: {
+						"@type": "ContactPoint",
+						telephone: seoConfig.site.author.telephone,
+						email: seoConfig.site.author.email,
+						contactType: "Professional",
+						availableLanguage: ["en", "es"],
+					},
+				}),
+			);
+		} else if (props.pageType === "projects") {
+			schemas.push(
+				this.structuredDataGenerator.generatePersonSchema(
+					seoConfig.site.author,
+				),
+				this.structuredDataGenerator.generateProjectsCollectionSchema({
+					url: props.canonicalUrl || `${this.baseUrl}/projects/`,
+					name: title,
+					description,
+					projects: sortProjectsNewestFirst(),
+				}),
+			);
+		} else {
+			schemas.push(
+				this.structuredDataGenerator.generatePersonSchema(
+					seoConfig.site.author,
+				),
+			);
 		}
 
 		// Add Website schema for home page
@@ -232,14 +280,16 @@ export class SEOManager {
 		const warnings: string[] = [];
 
 		try {
-			// Validate structured data
-			const schemas = JSON.parse(structuredData);
-			const schemasArray = Array.isArray(schemas) ? schemas : [schemas];
+			// Validate structured data when present
+			if (structuredData) {
+				const schemas = JSON.parse(structuredData);
+				const schemasArray = Array.isArray(schemas) ? schemas : [schemas];
 
-			const schemaValidation =
-				this.schemaValidator.validateMultipleSchemas(schemasArray);
-			errors.push(...schemaValidation.errors);
-			warnings.push(...schemaValidation.warnings);
+				const schemaValidation =
+					this.schemaValidator.validateMultipleSchemas(schemasArray);
+				errors.push(...schemaValidation.errors);
+				warnings.push(...schemaValidation.warnings);
+			}
 
 			// Validate meta tags
 			const requiredMetaTags = [

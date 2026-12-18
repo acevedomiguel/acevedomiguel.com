@@ -8,11 +8,12 @@ export default function Custom404() {
 	return (
 		<Layout
 			pageType="generic"
-			title="404 - Page Not Found | Acevedo Miguel"
+			noIndex
+			title="404 — Page Not Found | Miguel Angel Acevedo"
 			description="The page you're looking for doesn't exist. Navigate back to the homepage or explore other sections."
 		>
 			<Head>
-				<title>404 - Page Not Found | Acevedo Miguel</title>
+				<title>404 — Page Not Found | Miguel Angel Acevedo</title>
 			</Head>
 			<Container>
 				<main id="main-content" className="max-w-3xl mx-auto py-16 px-6">

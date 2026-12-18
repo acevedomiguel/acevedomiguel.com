@@ -1,0 +1,6 @@
+/es/resume /resume/ 301
+/es/resume/* /resume/ 301
+/es/links /links/ 301
+/es/links/* /links/ 301
+/es / 301
+/es/* / 301

@@ -6,6 +6,8 @@ interface MetaProps {
 	description?: string;
 	title?: string;
 	pageType?: "home" | "resume" | "contact" | "projects" | "generic";
+	/** Marks the page as noindex, follow and omits canonical + structured data. */
+	noIndex?: boolean;
 	/** Preload /profile.webp — only pages that render it (e.g. /links) should set this. */
 	preloadProfileImage?: boolean;
 }
@@ -15,11 +17,14 @@ export default function Meta({
 	description = "",
 	title,
 	pageType = "generic",
+	noIndex = false,
 	preloadProfileImage = false,
 }: MetaProps) {
 	const router = useRouter();
 	const seoManager = new SEOManager();
-	const normalizedPathname = router.asPath.split(/[?#]/)[0] || "/";
+	const rawPath = router.asPath.split(/[?#]/)[0] || "/";
+	const normalizedPathname =
+		rawPath === "/" ? "/" : `${rawPath.replace(/\/+$/, "")}/`;
 	const canonicalUrl = `https://acevedomiguel.com${normalizedPathname}`;
 
 	// Generate basic SEO data for backward compatibility
@@ -28,13 +33,11 @@ export default function Meta({
 		title,
 		description,
 		canonicalUrl,
+		noIndex,
 	});
 
 	return (
 		<Head>
-			{/* Viewport */}
-			<meta name="viewport" content="width=device-width, initial-scale=1" />
-
 			{/* Structured Data */}
 			{seoResult.structuredData && (
 				<script
@@ -46,7 +49,7 @@ export default function Meta({
 			)}
 
 			{/* Canonical URL */}
-			<link rel="canonical" href={seoResult.canonicalUrl} />
+			{!noIndex && <link rel="canonical" href={seoResult.canonicalUrl} />}
 
 			{/* Enhanced Meta Tags */}
 			{seoResult.metaTags.map((tag, index) => {

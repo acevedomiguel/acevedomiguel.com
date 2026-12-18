@@ -9,13 +9,9 @@ export default function Projects() {
 	const projects = sortProjectsNewestFirst();
 
 	return (
-		<Layout
-			pageType="projects"
-			title="Projects - Acevedo Miguel | Software and Hardware"
-			description="Software and hardware projects built by Acevedo Miguel, listed newest first."
-		>
+		<Layout pageType="projects">
 			<Head>
-				<title>Projects - Acevedo Miguel</title>
+				<title>Projects — Miguel Angel Acevedo | Software &amp; Hardware</title>
 			</Head>
 			<Container>
 				<main id="main-content">

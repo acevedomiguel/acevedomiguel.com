@@ -59,7 +59,7 @@ const links = [
 	},
 	{
 		name: "Website",
-		href: "https://acevedomiguel.com",
+		href: "https://acevedomiguel.com/",
 		icon: CgWebsite,
 		ariaLabel: "Visit my website",
 	},
@@ -70,12 +70,12 @@ export default function LinksPage() {
 		<Layout
 			pageType="generic"
 			showFooter={false}
-			title="Links | Acevedo Miguel"
-			description="Find Acevedo Miguel online: LinkedIn, GitHub, GitLab, Codeberg, Stack Overflow and more."
+			title="Links — Miguel Angel Acevedo"
+			description="Find Miguel Angel Acevedo online: LinkedIn, GitHub, GitLab, Codeberg, Stack Overflow and more."
 			preloadProfileImage
 		>
 			<Head>
-				<title>Links | Acevedo Miguel</title>
+				<title>Links — Miguel Angel Acevedo</title>
 			</Head>
 			<Container>
 				<main

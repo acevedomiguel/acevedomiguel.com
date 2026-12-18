@@ -63,23 +63,14 @@ const RoleEntry = ({ role, listId }: { role: WorkItem; listId: string }) => {
 
 	return (
 		<article className="mb-6 last:mb-0">
-			<div className="hidden sm:block">
-				<h3 className="mb-1 text-[15.5px] font-semibold">{role.position}</h3>
-				<div className="mb-2.5 flex items-baseline justify-between gap-3">
-					<span className="resume-ui text-[13.5px] font-medium text-gray-900">
-						{where}
-					</span>
-					<span className="resume-meta resume-ui whitespace-nowrap">{dates}</span>
-				</div>
-			</div>
-
-			<h3 className="sm:hidden">
+			<h3 className="mb-1 text-[15px] font-semibold sm:text-[15.5px]">
+				<span className="hidden sm:inline">{role.position}</span>
 				<button
 					type="button"
 					aria-expanded={isOpen}
 					aria-controls={listId}
 					onClick={() => setIsOpen((open) => !open)}
-					className="flex min-h-11 w-full items-start justify-between gap-3 py-1 text-left"
+					className="flex min-h-11 w-full items-start justify-between gap-3 py-1 text-left sm:hidden"
 				>
 					<span className="block">
 						<span className="block text-[15px] font-semibold">
@@ -93,6 +84,13 @@ const RoleEntry = ({ role, listId }: { role: WorkItem; listId: string }) => {
 					<Chevron open={isOpen} />
 				</button>
 			</h3>
+
+			<div className="mb-2.5 hidden items-baseline justify-between gap-3 sm:flex">
+				<span className="resume-ui text-[13.5px] font-medium text-gray-900">
+					{where}
+				</span>
+				<span className="resume-meta resume-ui whitespace-nowrap">{dates}</span>
+			</div>
 
 			{role.summary && <p className="mb-3">{role.summary}</p>}
 

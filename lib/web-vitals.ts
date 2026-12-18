@@ -1,7 +1,14 @@
+import posthog from 'posthog-js';
 import { onCLS, onINP, onFCP, onLCP, onTTFB, type Metric } from 'web-vitals';
 
+const posthogConfigured = Boolean(
+  process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN &&
+    process.env.NEXT_PUBLIC_POSTHOG_HOST
+);
+
 /**
- * Reports web vitals metrics to the console (development) or analytics (production)
+ * Reports web vitals metrics to the console (development), PostHog (when configured),
+ * and sessionStorage for debugging.
  * Tracks Core Web Vitals: LCP, INP, CLS, FCP, TTFB
  */
 function reportWebVitals(metric: Metric) {
@@ -14,10 +21,22 @@ function reportWebVitals(metric: Metric) {
     });
   }
 
-  // In production, you can send to analytics
-  // Example: sendToAnalytics(metric)
-  
-  // For now, we'll just store in sessionStorage for debugging
+  // Forward to PostHog when configured
+  if (posthogConfigured) {
+    try {
+      posthog.capture('web_vital', {
+        name: metric.name,
+        value: metric.value,
+        rating: metric.rating,
+        delta: metric.delta,
+        id: metric.id,
+      });
+    } catch {
+      // Analytics errors should never impact page behavior
+    }
+  }
+
+  // Store in sessionStorage for debugging
   if (typeof window !== 'undefined') {
     const vitals = JSON.parse(sessionStorage.getItem('webVitals') || '{}');
     vitals[metric.name] = {
