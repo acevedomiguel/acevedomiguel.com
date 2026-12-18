@@ -1,6 +1,6 @@
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { SEOManager } from "../lib/seo";
+import { SEOManager } from "../lib/seo/SEOManager";
 
 interface MetaProps {
 	description?: string;
