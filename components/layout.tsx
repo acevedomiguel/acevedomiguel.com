@@ -9,6 +9,8 @@ interface LayoutProps {
 	title?: string;
 	/** Overrides default meta description for this page (single source: Meta in <head>). */
 	description?: string;
+	/** Marks the page as noindex, follow and omits the canonical link. */
+	noIndex?: boolean;
 	showFooter?: boolean;
 	showNav?: boolean;
 	/** Preload /profile.webp — set on pages that render it. */
@@ -20,6 +22,7 @@ export default function Layout({
 	pageType = "generic",
 	title,
 	description,
+	noIndex = false,
 	showFooter = true,
 	showNav = true,
 	preloadProfileImage = false,
@@ -30,6 +33,7 @@ export default function Layout({
 				pageType={pageType}
 				title={title}
 				description={description}
+				noIndex={noIndex}
 				preloadProfileImage={preloadProfileImage}
 			/>
 			<a

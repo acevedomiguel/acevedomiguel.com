@@ -6,7 +6,6 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin/
-Disallow: /_next/
 Disallow: /404
 Disallow: /500
 
@@ -36,16 +35,11 @@ User-agent: Bingbot
 Allow: /
 Disallow: /api/
 Disallow: /admin/
-Crawl-delay: 1
 
 User-agent: Baiduspider
 Allow: /
 Disallow: /api/
 Disallow: /admin/
-Crawl-delay: 1
 
 # Sitemaps
 Sitemap: https://acevedomiguel.com/sitemap.xml
-
-# Host
-Host: https://acevedomiguel.com

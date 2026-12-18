@@ -1,16 +1,22 @@
+import type { GetStaticProps } from "next";
 import Head from "next/head";
+import Link from "next/link";
 import Breadcrumbs from "../components/Breadcrumbs";
 import Container from "../components/container";
 import Layout from "../components/layout";
 import PageTitle from "../components/page-title";
 
-export default function Sitemap() {
+interface SitemapProps {
+	lastUpdated?: string;
+}
+
+export default function Sitemap({ lastUpdated }: SitemapProps) {
 	const sitePages = [
 		{
 			title: "Home",
 			url: "/",
 			description:
-				"Learn about Acevedo Miguel, Cloud Architect and DevOps Engineer with 20+ years experience",
+				"Learn about Miguel Angel Acevedo, Cloud Architect and DevOps Engineer with 20+ years experience",
 		},
 		{
 			title: "Resume",
@@ -30,16 +36,22 @@ export default function Sitemap() {
 			description:
 				"Open to work: DevOps, backend development and IoT projects",
 		},
+		{
+			title: "Links",
+			url: "/links",
+			description:
+				"Social profiles and developer links across LinkedIn, GitHub, GitLab, Codeberg, and Stack Overflow",
+		},
 	];
 
 	return (
 		<Layout
 			pageType="generic"
-			title="Site Map - Acevedo Miguel"
-			description="Complete site map for acevedomiguel.com - navigate to all pages including resume, contact, and professional information."
+			title="Site Map — Miguel Angel Acevedo"
+			description="Complete site map for acevedomiguel.com - navigate to all pages including resume, projects, contact, and links."
 		>
 			<Head>
-				<title>Site Map - Acevedo Miguel</title>
+				<title>Site Map — Miguel Angel Acevedo</title>
 			</Head>
 			<Container>
 				<Breadcrumbs className="max-w-3xl mx-auto px-6 mb-4 pt-4" />
@@ -67,13 +79,13 @@ export default function Sitemap() {
 											className="border-l-4 border-sky-600 pl-4"
 										>
 											<h3 className="text-lg font-medium mb-2">
-												<a
+												<Link
 													href={page.url}
 													className="text-sky-900 hover:text-sky-700 transition-colors"
 													title={`Visit ${page.title}`}
 												>
 													{page.title}
-												</a>
+												</Link>
 											</h3>
 											<p className="text-gray-600 text-sm">
 												{page.description}
@@ -121,21 +133,26 @@ export default function Sitemap() {
 												Robots.txt
 											</a>
 										</li>
+										<li>
+											<a
+												href="/llms.txt"
+												className="hover:text-sky-600 transition-colors"
+												title="LLMs.txt guide for AI assistants"
+											>
+												LLMs.txt
+											</a>
+										</li>
 									</ul>
 								</div>
 
-								<div>
-									<h3 className="font-medium text-gray-900 mb-2">
-										Last Updated
-									</h3>
-									<p className="text-gray-600">
-										{new Date().toLocaleDateString("en-US", {
-											year: "numeric",
-											month: "long",
-											day: "numeric",
-										})}
-									</p>
-								</div>
+								{lastUpdated && (
+									<div>
+										<h3 className="font-medium text-gray-900 mb-2">
+											Last Updated
+										</h3>
+										<p className="text-gray-600">{lastUpdated}</p>
+									</div>
+								)}
 							</div>
 						</section>
 					</article>
@@ -144,3 +161,15 @@ export default function Sitemap() {
 		</Layout>
 	);
 }
+
+export const getStaticProps: GetStaticProps<SitemapProps> = async () => {
+	return {
+		props: {
+			lastUpdated: new Date().toLocaleDateString("en-US", {
+				year: "numeric",
+				month: "long",
+				day: "numeric",
+			}),
+		},
+	};
+};

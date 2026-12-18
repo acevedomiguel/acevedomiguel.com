@@ -12,6 +12,7 @@ export interface SEOManagerProps {
 	title?: string;
 	description?: string;
 	canonicalUrl?: string;
+	noIndex?: boolean;
 	structuredData?: StructuredDataConfig;
 	openGraph?: OpenGraphConfig;
 	additionalMeta?: MetaTag[];
@@ -50,12 +51,14 @@ export interface BasicMetaConfig {
 	viewport?: string;
 	language?: string;
 	locale?: string;
+	noIndex?: boolean;
 }
 
 // Schema.org Data Types
 export interface PersonSchemaData {
 	"@type": "Person";
 	name: string;
+	alternateName?: string[];
 	jobTitle: string;
 	description: string;
 	url: string;

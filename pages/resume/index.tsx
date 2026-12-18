@@ -14,7 +14,7 @@ export default function Index({ resume }: ResumePageProps) {
 		<Layout pageType="resume">
 			<Head>
 				<title>
-					Resume - Acevedo Miguel | Cloud Architect & DevOps Engineer
+					Resume — Miguel Angel Acevedo | Cloud Architect &amp; DevOps
 				</title>
 			</Head>
 			<Container>

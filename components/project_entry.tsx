@@ -36,6 +36,7 @@ export default function ProjectItem({
 	className = "",
 }: ProjectItemProps) {
 	const featured = variant === "featured";
+	const Heading = featured ? "h3" : "h2";
 
 	return (
 		<li className={className}>
@@ -63,11 +64,11 @@ export default function ProjectItem({
 				</span>
 
 				<span className="block min-w-0">
-					<span className="editorial-ui flex items-center gap-1.5 text-[14.5px] font-semibold text-gray-900 transition-colors group-hover:text-sky-900 sm:text-[15px]">
+					<Heading className="editorial-ui flex items-center gap-1.5 text-[14.5px] font-semibold text-gray-900 transition-colors group-hover:text-sky-900 sm:text-[15px]">
 						{project.title}
 						<ExternalArrow />
 						<span className="sr-only">(opens in a new tab)</span>
-					</span>
+					</Heading>
 
 					<span className="mt-1 block text-[14.5px] leading-[1.5] text-gray-600 sm:text-[15px]">
 						{project.description}

@@ -11,6 +11,7 @@ export interface PersonSchema {
 	"@context": "https://schema.org";
 	"@type": "Person";
 	name: string;
+	alternateName?: string[];
 	jobTitle: string;
 	description: string;
 	url: string;
@@ -88,6 +89,48 @@ export interface BreadcrumbListSchema {
 	}>;
 }
 
+export interface ProfilePageSchema {
+	"@context": "https://schema.org";
+	"@type": "ProfilePage";
+	name: string;
+	url: string;
+	description: string;
+	mainEntity: PersonSchema;
+}
+
+export interface ContactPageSchema {
+	"@context": "https://schema.org";
+	"@type": "ContactPage";
+	name: string;
+	url: string;
+	description: string;
+	mainEntity: PersonSchema & {
+		contactPoint: ContactPointSchema;
+	};
+}
+
+export interface CollectionPageSchema {
+	"@context": "https://schema.org";
+	"@type": "CollectionPage";
+	name: string;
+	url: string;
+	description: string;
+	mainEntity: {
+		"@type": "ItemList";
+		itemListElement: Array<{
+			"@type": "ListItem";
+			position: number;
+			item: {
+				"@type": "SoftwareApplication" | "CreativeWork";
+				name: string;
+				description: string;
+				url: string;
+				datePublished: string;
+			};
+		}>;
+	};
+}
+
 export class StructuredDataGenerator {
 	/**
 	 * Generate Person schema from person data
@@ -101,6 +144,9 @@ export class StructuredDataGenerator {
 			"@context": "https://schema.org",
 			"@type": "Person",
 			name: personData.name,
+			...(personData.alternateName?.length
+				? { alternateName: personData.alternateName }
+				: {}),
 			jobTitle: personData.jobTitle,
 			description: personData.description || "",
 			url: personData.url || "",
@@ -206,6 +252,89 @@ export class StructuredDataGenerator {
 			url: siteData.url,
 			description: siteData.description || "",
 			author: this.generatePersonSchema(siteData.author),
+		};
+	}
+
+	/**
+	 * Generate ProfilePage schema for the resume/profile page
+	 */
+	generateProfilePageSchema(data: {
+		url: string;
+		name: string;
+		description: string;
+		person: PersonSchemaData;
+	}): ProfilePageSchema {
+		return {
+			"@context": "https://schema.org",
+			"@type": "ProfilePage",
+			name: data.name,
+			url: data.url,
+			description: data.description,
+			mainEntity: this.generatePersonSchema(data.person),
+		};
+	}
+
+	/**
+	 * Generate ContactPage schema for the contact page
+	 */
+	generateContactPageSchema(data: {
+		url: string;
+		name: string;
+		description: string;
+		person: PersonSchemaData;
+		contactPoint: ContactPointSchemaData;
+	}): ContactPageSchema {
+		return {
+			"@context": "https://schema.org",
+			"@type": "ContactPage",
+			name: data.name,
+			url: data.url,
+			description: data.description,
+			mainEntity: {
+				...this.generatePersonSchema(data.person),
+				contactPoint: this.generateContactPointSchema(data.contactPoint),
+			},
+		};
+	}
+
+	/**
+	 * Generate CollectionPage schema for the projects page
+	 */
+	generateProjectsCollectionSchema(data: {
+		url: string;
+		name: string;
+		description: string;
+		projects: Array<{
+			title: string;
+			description: string;
+			href: string;
+			date: string;
+			type: string;
+		}>;
+	}): CollectionPageSchema {
+		return {
+			"@context": "https://schema.org",
+			"@type": "CollectionPage",
+			name: data.name,
+			url: data.url,
+			description: data.description,
+			mainEntity: {
+				"@type": "ItemList",
+				itemListElement: data.projects.map((project, index) => ({
+					"@type": "ListItem",
+					position: index + 1,
+					item: {
+						"@type":
+							project.type === "Software"
+								? "SoftwareApplication"
+								: "CreativeWork",
+						name: project.title,
+						description: project.description,
+						url: project.href,
+						datePublished: project.date,
+					},
+				})),
+			},
 		};
 	}
 

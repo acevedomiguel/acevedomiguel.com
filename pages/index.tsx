@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Link from "next/link";
 import Container from "../components/container";
 import Layout from "../components/layout";
 import AreaExpertise from "../components/area_expertise";
@@ -13,7 +14,7 @@ export default function Index() {
 	return (
 		<Layout pageType="home">
 			<Head>
-				<title>Acevedo Miguel Angel - Cloud Architect &amp; DevOps Engineer</title>
+				<title>Miguel Angel Acevedo — Cloud Architect &amp; DevOps Engineer</title>
 			</Head>
 			<Container>
 				<main id="main-content">
@@ -33,21 +34,21 @@ export default function Index() {
 							</p>
 
 							<div className="editorial-ui flex flex-col gap-2.5 sm:flex-row sm:gap-3">
-								<a
+								<Link
 									href="/resume"
 									className="editorial-button-primary text-sm py-3 px-6 rounded-full transition-colors text-center"
 									title="View my complete professional resume"
 								>
 									View resume
-								</a>
+								</Link>
 
-								<a
+								<Link
 									href="/contact"
 									className="editorial-button-secondary inline-flex items-center justify-center text-sm py-3 px-6 rounded-full transition-colors"
 									title="Contact me about roles and projects"
 								>
 									Contact me
-								</a>
+								</Link>
 							</div>
 						</section>
 
@@ -73,12 +74,12 @@ export default function Index() {
 								</ul>
 							)}
 
-							<a
+							<Link
 								href="/projects"
 								className="editorial-ui mt-3 inline-flex items-center text-[14.5px] font-medium text-gray-900 transition-colors hover:text-sky-900 sm:text-[15px]"
 							>
 								View all projects
-							</a>
+							</Link>
 						</section>
 
 						<section

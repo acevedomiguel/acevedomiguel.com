@@ -5,6 +5,9 @@
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
+/resume.pdf
+  Link: <https://acevedomiguel.com/resume/>; rel="canonical"
+
 /*
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

@@ -79,15 +79,16 @@ export class MetaTagGeneratorImpl implements MetaTagGenerator {
 		}
 
 		// Additional SEO meta tags
+		const robotsContent = config.noIndex ? "noindex, follow" : "index, follow";
 		tags.push(
 			{
 				name: "robots",
-				content: "index, follow",
+				content: robotsContent,
 				key: "robots",
 			},
 			{
 				name: "googlebot",
-				content: "index, follow",
+				content: robotsContent,
 				key: "googlebot",
 			},
 		);
@@ -159,18 +160,11 @@ export class MetaTagGeneratorImpl implements MetaTagGenerator {
 		}
 
 		// Additional Open Graph tags for better social sharing
-		tags.push(
-			{
-				property: "og:locale",
-				content: "en_US",
-				key: "og:locale",
-			},
-			{
-				property: "fb:app_id",
-				content: "966242223397117", // Default Facebook app ID for better attribution
-				key: "fb:app_id",
-			},
-		);
+		tags.push({
+			property: "og:locale",
+			content: "en_US",
+			key: "og:locale",
+		});
 
 		return tags;
 	}

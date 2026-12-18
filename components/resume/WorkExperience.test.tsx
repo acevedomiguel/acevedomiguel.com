@@ -83,4 +83,17 @@ describe("WorkExperience", () => {
 		expect(screen.getByText("Kept the lights on")).toBeInTheDocument();
 		expect(screen.getAllByRole("listitem")).toHaveLength(2);
 	});
+
+	it("renders exactly one h3 heading per work item", () => {
+		render(
+			<WorkExperience
+				work={[
+					role({ name: "Company A", position: "Lead" }),
+					role({ name: "Company B", position: "Engineer", startDate: "Jan 2018", endDate: "Dec 2019" }),
+				]}
+			/>,
+		);
+
+		expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(2);
+	});
 });

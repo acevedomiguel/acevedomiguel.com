@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Head from "next/head";
+import Link from "next/link";
 import {
   FaDownload,
   FaEnvelope,
@@ -50,7 +51,7 @@ export default function Index() {
   return (
     <Layout pageType="contact">
       <Head>
-        <title>Contact Acevedo Miguel - Cloud Architect & DevOps Engineer</title>
+        <title>Contact Miguel Angel Acevedo — Cloud Architect &amp; DevOps</title>
 			</Head>
 			<Container>
         <main role="main" id="main-content">
@@ -143,7 +144,7 @@ export default function Index() {
                     <div className="flex items-center">
                       <CgWebsite className="inline mr-2 text-gray-600" aria-hidden="true" />
                       <a
-                        href="https://acevedomiguel.com"
+                        href="https://acevedomiguel.com/"
                         className="text-gray-700 hover:text-gray-900 hover:underline"
                       >
                         acevedomiguel.com
@@ -182,13 +183,13 @@ export default function Index() {
 
               <div className="py-2">
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                  <a
+                  <Link
                     href="/resume"
                     className="editorial-button-primary text-sm py-3 px-6 rounded-full transition-colors text-center editorial-ui"
                     title="View my complete professional resume"
                   >
                     View Online Resume
-                  </a>
+                  </Link>
 
                   <a
                     href="/resume.pdf"

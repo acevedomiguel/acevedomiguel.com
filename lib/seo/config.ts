@@ -8,7 +8,12 @@ export const seoConfig: SEOConfig = {
 			"Cloud Architect & DevOps Engineer with 20+ years building serverless infrastructure across APAC. Cloud Lead & IoT at Tensor Energy, Hong Kong.",
 		author: {
 			"@type": "Person",
-			name: "Acevedo Miguel",
+			name: "Acevedo Miguel Angel",
+			alternateName: [
+				"Miguel Acevedo",
+				"Miguel Angel Acevedo",
+				"Acevedo Miguel",
+			],
 			jobTitle: "Cloud Architect & DevOps Engineer",
 			description:
 				"Cloud Architect and DevOps Engineer with 20+ years of experience in cloud computing, IoT, and infrastructure.",
@@ -23,6 +28,12 @@ export const seoConfig: SEOConfig = {
 				addressRegion: "Hong Kong",
 			},
 			sameAs: [
+				"https://www.linkedin.com/in/acevedomiguel/",
+				"https://github.com/acevedomiguel",
+				"https://gitlab.com/acevedomiguel/",
+				"https://codeberg.org/acevedomiguel",
+				"https://stackoverflow.com/users/599036/miguel-angel-acevedo",
+				"https://www.instagram.com/acevedomiguel/",
 				"https://twitter.com/faultydev",
 				"https://rebel.ar/@acevedomiguel",
 				"https://infosec.exchange/@faultydev",
@@ -45,13 +56,13 @@ export const seoConfig: SEOConfig = {
 		},
 		social: {
 			twitter: "@faultydev",
-			linkedin: undefined,
-			github: undefined,
+			linkedin: "https://www.linkedin.com/in/acevedomiguel/",
+			github: "https://github.com/acevedomiguel",
 		},
 	},
 	pages: {
 		home: {
-			title: "Acevedo Miguel - Cloud Architect & DevOps Engineer",
+			title: "Miguel Angel Acevedo — Cloud Architect & DevOps Engineer",
 			description:
 				"Cloud Architect & DevOps Engineer with 20+ years building serverless infrastructure across APAC. Cloud Lead & IoT at Tensor Energy, Hong Kong.",
 			keywords: [
@@ -68,7 +79,7 @@ export const seoConfig: SEOConfig = {
 			structuredDataTypes: ["Person", "Website"],
 		},
 		resume: {
-			title: "Resume - Acevedo Miguel | Cloud Architect & DevOps Engineer",
+			title: "Resume — Miguel Angel Acevedo | Cloud Architect & DevOps",
 			description:
 				"Resume of Acevedo Miguel: Cloud Architect & DevOps Engineer. 20+ years in AWS, Kubernetes, serverless and IoT across Hong Kong and APAC.",
 			keywords: [
@@ -86,7 +97,7 @@ export const seoConfig: SEOConfig = {
 			structuredDataTypes: ["Person", "WorkExperience", "Organization"],
 		},
 		contact: {
-			title: "Contact Acevedo Miguel - Cloud Architect & DevOps Engineer",
+			title: "Contact Miguel Angel Acevedo — Cloud Architect & DevOps",
 			description:
 				"Acevedo Miguel is open to work on DevOps, backend development and IoT projects. Based in Hong Kong, working globally.",
 			keywords: [
@@ -101,7 +112,7 @@ export const seoConfig: SEOConfig = {
 			structuredDataTypes: ["Person", "ContactPoint"],
 		},
 		projects: {
-			title: "Projects - Acevedo Miguel | Software and Hardware",
+			title: "Projects — Miguel Angel Acevedo | Software & Hardware",
 			description:
 				"Software and hardware projects built by Acevedo Miguel: developer tools, IoT and infrastructure, listed newest first.",
 			keywords: [

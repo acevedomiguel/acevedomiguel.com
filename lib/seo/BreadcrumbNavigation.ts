@@ -58,7 +58,7 @@ export class BreadcrumbNavigation {
 
 			breadcrumbs.push({
 				name: label,
-				url: currentUrl, // Use relative URL
+				url: `${currentUrl}/`, // Match trailingSlash: true
 				position,
 			});
 		});

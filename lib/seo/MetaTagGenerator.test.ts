@@ -86,6 +86,20 @@ describe("MetaTagGenerator existing behavior", () => {
 		expect(byName("googlebot")).toBe("index, follow");
 	});
 
+	it("emits noindex, follow for robots and googlebot when noIndex is true", () => {
+		const tags = generator.generateBasicMeta({
+			title: "404",
+			description: "Missing",
+			noIndex: true,
+		});
+		expect(tags.find((tag) => tag.name === "robots")?.content).toBe(
+			"noindex, follow",
+		);
+		expect(tags.find((tag) => tag.name === "googlebot")?.content).toBe(
+			"noindex, follow",
+		);
+	});
+
 	it("honors a custom viewport", () => {
 		const tags = generator.generateBasicMeta({
 			title: "Test",
@@ -118,6 +132,7 @@ describe("MetaTagGenerator existing behavior", () => {
 		expect(byProp("og:type")).toBe("website");
 		expect(byProp("og:site_name")).toBe("Site");
 		expect(byProp("og:locale")).toBe("en_US");
+		expect(byProp("fb:app_id")).toBeUndefined();
 		expect(byProp("og:image")).toBeUndefined();
 	});
 
