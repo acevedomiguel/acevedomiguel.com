@@ -2,6 +2,8 @@
 
 This file provides guidance to WARP (warp.dev) when working with code in this repository.
 
+> **Security & AI-context rules:** This repository is public. Read [AGENTS.md](AGENTS.md) before editing or committing to avoid exposing secrets, keys, tokens, AI context/configs, or local paths.
+
 ## Project Overview
 
 This is a personal portfolio/resume website for acevedomiguel.com, built with Next.js, TypeScript, and Tailwind CSS. It's configured as a static export site with automatic sitemap generation.
