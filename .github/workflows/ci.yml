@@ -55,3 +55,6 @@ jobs:
 
       - name: Run lint
         run: npm run lint
+
+      - name: Run secret and hygiene check
+        run: npm run check:secrets

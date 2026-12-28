@@ -7,16 +7,32 @@ Guidance for AI agents working in this repository.
 `acevedomiguel.com` is a **public** GitHub repository. Everything committed here is
 visible to anyone, forever.
 
+Professional resume and contact details in `public/resume.json`, `public/resume.pdf`,
+`pages/contact/`, and `lib/seo/config.ts` are **intentionally public**.
+
 **Never commit or upload sensitive data.** This includes:
 
-- Credentials, API keys, tokens, private keys, and certificates
-- `.env` files or any file holding secrets (use environment variables / a secret manager)
-- Personal or private information that is not intentionally published (home address,
-  date of birth, government IDs, private contact details, customer or client data)
-- Confidential documents, contracts, internal infrastructure details (hostnames, IPs,
-  account IDs, internal URLs)
-- Editor/OS artifacts that leak local paths, usernames, or machine names
-  (`.DS_Store`, `.vscode/`, `.idea/`, absolute paths in configs or metadata)
+- **Secrets, keys, and tokens:** API keys, bearer/OAuth tokens, private keys,
+  certificates, webhook secrets, `.env` files, and credentials in code, tests, scripts,
+  or workflows.
+- **Client-side env var exposure:** `NEXT_PUBLIC_*` variables are baked into the public
+  static bundle; only use them for client-safe public write/project keys (e.g., PostHog
+  project tokens), never private API keys or admin secrets.
+- **AI context, tooling configs, and transcripts:** local AI tool directories or configs
+  (`opencode.jsonc`, `.mcp.json`, `.claude/`, `.cursor/`, `.codex/`, `.gemini/`,
+  `.superpowers/`, `openspec/`, `*.local.md`, `AGENTS.local.md`, `CLAUDE.local.md`),
+  prompt logs, chat transcripts, scratchpads, or memory dumps. Do not push Git notes
+  containing AI prompts or transcripts (verify `refs/notes/ai` has no prompts if notes
+  are synced).
+- **CI/CD & infrastructure details:** keep all CI secrets in `${{ secrets.* }}`; never
+  hardcode SSH usernames, hostnames, internal IPs, account IDs, or remote server paths
+  in workflows or configs.
+- **Private/non-resume PII & unreferenced public files:** home street addresses, dates
+  of birth, government IDs, client/confidential data, or stale/unreferenced files under
+  `public/` (everything in `public/` is served publicly at the site root).
+- **Editor/OS artifacts & local paths:** `.DS_Store`, `.vscode/`, `.idea/`,
+  `tsconfig.tsbuildinfo`, or absolute local paths (`/Users/...`, `/home/...`,
+  `C:\Users\...`).
 
 ## Deletion does not undo exposure
 
@@ -30,9 +46,16 @@ by accident:
 
 ## Before committing
 
-- Review `git diff --staged` for secrets, personal data, and local paths.
+- The `.githooks/pre-commit` hook automatically runs `node scripts/check-secrets.js --staged`
+  before every commit (activated via `npm run prepare` / `git config core.hooksPath .githooks`).
+  Never bypass it with `--no-verify`.
+- Run `npm run check:secrets` to verify no forbidden files, AI context, secrets, or
+  local paths are tracked.
+- Review `git status` and `git diff --staged` for untracked AI/local files, secrets,
+  and local paths.
 - Keep the ignore rules in `.gitignore` current.
-- Prefer placeholders (`YOUR_TOKEN_HERE`) in committed examples, never real values.
+- Prefer obvious fake values (`test-token`, `YOUR_TOKEN_HERE`) in tests and committed
+  examples, never real values.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -14,7 +14,7 @@ A static, fast, and SEO-friendly personal site built with [Next.js](https://next
 | Route       | Description                                                               |
 | ----------- | ------------------------------------------------------------------------- |
 | `/`         | Homepage with bio, expertise grid, and navigation                         |
-| `/resume/`  | Professional resume with PDF/ODT/DOCX download options                    |
+| `/resume/`  | Professional resume with PDF download option                              |
 | `/projects/` | Software and hardware projects, listed newest first                      |
 | `/contact/` | Contact page                                                              |
 | `/links/`   | Social link hub (LinkedIn, GitHub, Twitter/X, Instagram, Buy Me a Coffee) |
