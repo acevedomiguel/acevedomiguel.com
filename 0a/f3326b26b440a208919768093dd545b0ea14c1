@@ -1,0 +1,26 @@
+.githooks/pre-commit
+  h_e179a2b614d4a3 1-4
+.github/workflows/ci.yml
+  h_e179a2b614d4a3 58-60
+.gitignore
+  h_e179a2b614d4a3 18,26,30-83
+AGENTS.md
+  h_e179a2b614d4a3 10-12,15-35,49-55,57-58
+WARP.md
+  h_e179a2b614d4a3 5-6
+package.json
+  h_e179a2b614d4a3 9-11
+scripts/check-secrets.js
+  h_e179a2b614d4a3 1-194
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0af3326b26b440a208919768093dd545b0ea14c1",
+  "prompts": {},
+  "humans": {
+    "h_e179a2b614d4a3": {
+      "author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
