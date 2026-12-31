@@ -1,0 +1,16 @@
+package-lock.json
+  h_e179a2b614d4a3 1501-1503,3783-3785,4722-4724,6448-6450,6454-6455,6458,6899-6901,7340-7342,8262-8264,8963-8965,9050-9052,9056-9057,9593-9595,9599,10274-10276,11382-11384,11602-11604
+package.json
+  h_e179a2b614d4a3 54-55,57,60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "78ef8fba153cbed238f341eec06085a441df7c28",
+  "prompts": {},
+  "humans": {
+    "h_e179a2b614d4a3": {
+      "author": "Miguel Angel Acevedo <acevedomiguel@gmail.com>"
+    }
+  }
+}
